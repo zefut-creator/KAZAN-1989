@@ -36,6 +36,7 @@ var clock_label: Label
 
 func _ready() -> void:
 	scale = Vector2(0.5, 0.5)
+	y_sort_enabled = true
 	_build_world()
 	player = PlayerScene.instantiate()
 	player.position = Vector2(480, 315)
@@ -126,10 +127,22 @@ func _draw() -> void:
 	# Подсветка интерактивной улики поверх готового пиксельного окружения.
 	if not clue_found:
 		_draw_clue(CLUE)
+	var marker_position := JANITOR
+	match mission_stage:
+		1: marker_position = CLUE
+		2: marker_position = NEIGHBOR
+		3: marker_position = CAR
+		_: marker_position = JANITOR
+	_draw_objective_marker(marker_position)
 	draw_rect(Rect2(0, 0, 960, 4), RED)
 	draw_rect(Rect2(0, 536, 960, 4), INK)
 	for y in range(0, 540, 4):
 		draw_rect(Rect2(0, y, 960, 1), Color("#090b10", 0.10))
+
+func _draw_objective_marker(pos: Vector2) -> void:
+	var bob := sin(world_time * 5.0) * 2.0
+	draw_rect(Rect2(pos.x - 2, pos.y - 36 + bob, 4, 10), RED)
+	draw_rect(Rect2(pos.x - 2, pos.y - 23 + bob, 4, 4), RED)
 
 func _draw_clue(pos: Vector2) -> void:
 	var pulse := 1.0 + sin(world_time * 4.0) * 0.08
