@@ -94,7 +94,25 @@ func _build_world() -> void:
 	add_child(background)
 	_add_world_character(JANITOR, "res://assets/janitor.svg", 0)
 	_add_world_character(NEIGHBOR, "res://assets/neighbor.svg", 0)
+	_add_obstacle(Rect2(12, 10, 365, 130))
+	_add_obstacle(Rect2(583, 10, 365, 130))
+	_add_obstacle(Rect2(12, 400, 365, 128))
+	_add_obstacle(Rect2(583, 400, 365, 128))
+	_add_obstacle(Rect2(57, 227, 106, 50))
+	_add_obstacle(Rect2(767, 244, 52, 94))
+	_add_obstacle(Rect2(325, 240, 50, 24))
+	_add_obstacle(Rect2(576, 299, 48, 24))
 	queue_redraw()
+
+func _add_obstacle(rect: Rect2) -> void:
+	var body := StaticBody2D.new()
+	body.position = rect.position + rect.size * 0.5
+	var shape := CollisionShape2D.new()
+	var rectangle := RectangleShape2D.new()
+	rectangle.size = rect.size
+	shape.shape = rectangle
+	body.add_child(shape)
+	add_child(body)
 
 func _add_world_character(at: Vector2, asset_path: String, layer: int) -> void:
 	var sprite := Sprite2D.new()
@@ -110,6 +128,8 @@ func _draw() -> void:
 		_draw_clue(CLUE)
 	draw_rect(Rect2(0, 0, 960, 4), RED)
 	draw_rect(Rect2(0, 536, 960, 4), INK)
+	for y in range(0, 540, 4):
+		draw_rect(Rect2(0, y, 960, 1), Color("#090b10", 0.10))
 
 func _draw_building(r: Rect2, wall: Color) -> void:
 	draw_rect(Rect2(r.position + Vector2(6, 8), r.size), Color("#14161a", 0.65))
