@@ -425,15 +425,21 @@ func _advance_dialogue() -> void:
 	match dialogue_result:
 		"janitor":
 			mission_stage = 1
+			journal_entries.append("06:47 — Дворник подтвердил: записка была у подъезда №3.")
+			journal_text.text = _journal_contents()
 			objective_label.text = "ЗАДАНИЕ: ОСМОТРИ ПОДЪЕЗД №3"
 		"clue":
 			mission_stage = 2
 			objective_label.text = "ЗАДАНИЕ: ПОГОВОРИ С СОСЕДКОЙ"
 		"neighbor":
 			mission_stage = 3
+			journal_entries.append("06:55 — Свидетельница назвала фамилию Климов. Упомянула старые дела.")
+			journal_text.text = _journal_contents()
 			objective_label.text = "ЗАДАНИЕ: ВЕРНИСЬ К МАШИНЕ"
 		"night":
 			mission_stage = 4
+			journal_entries.append("07:02 — Решено проверить фамилию Климов по своим каналам.")
+			journal_text.text = _journal_contents()
 			mission_finished = true
 			objective_label.text = "ДЕЛО 01 ЗАВЕРШЕНО  •  ПРОДОЛЖЕНИЕ СЛЕДУЕТ"
 	dialogue_result = ""
