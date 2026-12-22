@@ -120,7 +120,8 @@ func _update_near_target() -> void:
 	if neighbor_dist < 62 and neighbor_dist < best and mission_stage == 2:
 		best = neighbor_dist
 		near_target = "neighbor"
-	if car_dist < 72 and (mission_stage == 3 or mission_stage == 6):
+	if car_dist < 72 and car_dist < best and (mission_stage == 3 or mission_stage == 6):
+		best = car_dist
 		near_target = "car"
 	if contact_dist < 62 and mission_stage == 4:
 		best = contact_dist
@@ -163,7 +164,7 @@ func _build_world() -> void:
 	_add_obstacle(Rect2(944, 0, 16, 540))
 	_add_obstacle(Rect2(348, 0, 612, 18))
 	_add_obstacle(Rect2(348, 462, 612, 16))
-	_add_obstacle(Rect2(612, 18, 18, 210))
+	_add_obstacle(Rect2(612, 18, 18, 100))
 	_add_obstacle(Rect2(612, 350, 18, 112))
 	_add_obstacle(Rect2(714, 18, 18, 215))
 	_add_obstacle(Rect2(714, 365, 18, 97))
@@ -635,7 +636,6 @@ func _interact() -> void:
 			], "janitor")
 		"clue":
 			clue_found = true
-			journal_entries.append("06:51 — Найден обрывок записки: адрес и инициалы «В. К.»")
 			journal_text.text = _journal_contents()
 			queue_redraw()
 			mission_stage = 2
