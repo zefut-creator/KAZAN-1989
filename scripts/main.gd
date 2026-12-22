@@ -35,6 +35,8 @@ var clue_found := false
 var mission_finished := false
 var night_chapter := false
 var night_tint := 0.0
+var night_contact_sprite: Sprite2D
+var night_contact_blocker: StaticBody2D
 var dialogue_result := ""
 var world_time := 0.0
 var world_characters: Array[Sprite2D] = []
@@ -124,7 +126,7 @@ func _build_world() -> void:
 	add_child(background)
 	_add_world_character(JANITOR, "res://assets/janitor.svg", 0)
 	_add_world_character(NEIGHBOR, "res://assets/neighbor.svg", 0)
-	_add_world_character(NIGHT_CONTACT, "res://assets/janitor.svg", 0)
+	_add_world_character(NIGHT_CONTACT, "res://assets/neighbor.svg", 0)
 	# Solid outer walls and room partitions. Door gaps remain open for exploration.
 	_add_obstacle(Rect2(348, 0, 16, 540))
 	_add_obstacle(Rect2(944, 0, 16, 540))
@@ -153,6 +155,10 @@ func _add_obstacle(rect: Rect2) -> void:
 func _add_world_character(at: Vector2, asset_path: String, layer: int) -> void:
 	var blocker := StaticBody2D.new()
 	blocker.position = at + Vector2(0, 7)
+	if at == NIGHT_CONTACT:
+		night_contact_blocker = blocker
+		blocker.collision_layer = 0
+		blocker.collision_mask = 0
 	var blocker_shape := CollisionShape2D.new()
 	var blocker_circle := CircleShape2D.new()
 	blocker_circle.radius = 11.0
@@ -162,6 +168,9 @@ func _add_world_character(at: Vector2, asset_path: String, layer: int) -> void:
 	var sprite := Sprite2D.new()
 	sprite.texture = load(asset_path)
 	sprite.position = at
+	if at == NIGHT_CONTACT:
+		night_contact_sprite = sprite
+		sprite.visible = false
 	sprite.set_meta("base_y", at.y)
 	world_characters.append(sprite)
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -519,6 +528,11 @@ func _advance_dialogue() -> void:
 		"night":
 			mission_stage = 4
 			night_chapter = true
+			if is_instance_valid(night_contact_sprite):
+				night_contact_sprite.visible = true
+			if is_instance_valid(night_contact_blocker):
+				night_contact_blocker.collision_layer = 1
+				night_contact_blocker.collision_mask = 1
 			world_time = 0.0
 			player.position = Vector2(105, 220)
 			journal_entries.append("07:02 — Вечером Рома возвращается к арке. Он решил искать Климова без протокола.")
