@@ -38,7 +38,7 @@ var journal_panel: Panel
 var journal_text: Label
 var journal_button: Button
 var journal_open := false
-var journal_entries: Array[String] = ["06:42 — Прибыл во двор после ночного конфликта.", "Дворник утверждает, что видел записку у третьего подъезда."]
+var journal_entries: Array[String] = ["06:42 — Прибыл во двор после ночного конфликта."]
 
 func _ready() -> void:
 	scale = Vector2(0.5, 0.5)
@@ -413,6 +413,14 @@ func _show_intro() -> void:
 func _start_game() -> void:
 	if is_instance_valid(player):
 		player.set_physics_process(true)
+	if is_instance_valid(intro_layer):
+		var fade := create_tween()
+		fade.tween_property(intro_layer, "modulate:a", 0.0, 0.35)
+		fade.tween_callback(_finish_intro)
+	else:
+		_finish_intro()
+
+func _finish_intro() -> void:
 	if is_instance_valid(intro_canvas):
 		intro_canvas.queue_free()
 	intro_canvas = null
