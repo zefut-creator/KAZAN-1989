@@ -39,7 +39,7 @@ var night_contact_sprite: Sprite2D
 var night_contact_blocker: StaticBody2D
 var dialogue_result := ""
 var world_time := 0.0
-var world_characters: Array[Sprite2D] = []
+var world_characters: Array[Node2D] = []
 var journal_panel: Panel
 var journal_text: Label
 var journal_button: Button
@@ -167,17 +167,22 @@ func _add_world_character(at: Vector2, asset_path: String, layer: int) -> void:
 	blocker_shape.shape = blocker_circle
 	blocker.add_child(blocker_shape)
 	add_child(blocker)
-	var sprite := Sprite2D.new()
-	sprite.texture = load(asset_path)
-	sprite.position = at
+	var visual := Node2D.new()
+	visual.set_script(load("res://scripts/pixel_character.gd"))
+	if asset_path.contains("janitor"):
+		visual.set("character_type", "janitor")
+	elif asset_path.contains("neighbor"):
+		visual.set("character_type", "neighbor")
+	else:
+		visual.set("character_type", "contact")
+	visual.position = at
+	visual.z_index = layer
 	if at == NIGHT_CONTACT:
-		night_contact_sprite = sprite
-		sprite.visible = false
-	sprite.set_meta("base_y", at.y)
-	world_characters.append(sprite)
-	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.z_index = layer
-	add_child(sprite)
+		night_contact_sprite = visual
+		visual.visible = false
+	visual.set_meta("base_y", at.y)
+	world_characters.append(visual)
+	add_child(visual)
 
 func _draw() -> void:
 	# Подсветка интерактивной улики поверх готового пиксельного окружения.
