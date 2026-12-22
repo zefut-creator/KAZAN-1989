@@ -126,7 +126,7 @@ func _build_world() -> void:
 	add_child(background)
 	_add_world_character(JANITOR, "res://assets/janitor.svg", 0)
 	_add_world_character(NEIGHBOR, "res://assets/neighbor.svg", 0)
-	_add_world_character(NIGHT_CONTACT, "res://assets/neighbor.svg", 0)
+	_add_world_character(NIGHT_CONTACT, "res://assets/contact.svg", 0)
 	# Solid outer walls and room partitions. Door gaps remain open for exploration.
 	_add_obstacle(Rect2(348, 0, 16, 540))
 	_add_obstacle(Rect2(944, 0, 16, 540))
