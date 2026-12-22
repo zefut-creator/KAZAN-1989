@@ -64,16 +64,18 @@ func _start_ambience() -> void:
 	var music := AudioStreamPlayer.new()
 	music.name = "KazanNoirSoundtrack"
 	music.stream = load("res://assets/audio/01_kazan_noir_theme.wav")
-	music.volume_db = -17.0
+	music.volume_db = -20.0
 	music.bus = "Master"
 	add_child(music)
+	music.finished.connect(music.play)
 	music.play()
 	var ambience := AudioStreamPlayer.new()
 	ambience.name = "KazanRainAndCity"
 	ambience.stream = load("res://assets/audio/02_kazan_rain_city.wav")
-	ambience.volume_db = -13.0
+	ambience.volume_db = -16.0
 	ambience.bus = "Master"
 	add_child(ambience)
+	ambience.finished.connect(ambience.play)
 	ambience.play()
 
 func _process(delta: float) -> void:
