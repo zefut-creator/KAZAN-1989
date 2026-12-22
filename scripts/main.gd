@@ -1,10 +1,10 @@
 extends Node2D
 
 const PlayerScene = preload("res://scenes/player.tscn")
-const JANITOR := Vector2(535, 270)
-const NEIGHBOR := Vector2(690, 260)
-const CLUE := Vector2(455, 150)
-const CAR := Vector2(110, 252)
+const JANITOR := Vector2(230, 170)
+const NEIGHBOR := Vector2(250, 430)
+const CLUE := Vector2(620, 310)
+const CAR := Vector2(105, 120)
 
 const INK := Color("#101116")
 const RED := Color("#e04443")
@@ -38,14 +38,14 @@ var journal_panel: Panel
 var journal_text: Label
 var journal_button: Button
 var journal_open := false
-var journal_entries: Array[String] = ["06:42 — Прибыл во двор после ночного конфликта."]
+var journal_entries: Array[String] = ["06:42 — Прибыл к третьему подъезду после ночного конфликта."]
 
 func _ready() -> void:
 	scale = Vector2(0.5, 0.5)
 	y_sort_enabled = true
 	_build_world()
 	player = PlayerScene.instantiate()
-	player.position = Vector2(480, 315)
+	player.position = Vector2(510, 320)
 	player.set_physics_process(false)
 	add_child(player)
 	_build_hud()
@@ -103,21 +103,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _build_world() -> void:
 	var background := Sprite2D.new()
-	background.texture = load("res://assets/courtyard.svg")
+	background.texture = load("res://assets/apartment_map.svg")
 	background.position = Vector2(480, 270)
 	background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	background.z_index = -100
 	add_child(background)
 	_add_world_character(JANITOR, "res://assets/janitor.svg", 0)
 	_add_world_character(NEIGHBOR, "res://assets/neighbor.svg", 0)
-	_add_obstacle(Rect2(12, 10, 365, 130))
-	_add_obstacle(Rect2(583, 10, 365, 130))
-	_add_obstacle(Rect2(12, 400, 365, 128))
-	_add_obstacle(Rect2(583, 400, 365, 128))
-	_add_obstacle(Rect2(57, 227, 106, 50))
-	_add_obstacle(Rect2(767, 244, 52, 94))
-	_add_obstacle(Rect2(325, 240, 50, 24))
-	_add_obstacle(Rect2(576, 299, 48, 24))
+	# Geometry is baked into the detailed top-down apartment map; NPCs remain solid.
 	queue_redraw()
 
 func _add_obstacle(rect: Rect2) -> void:
@@ -209,7 +202,7 @@ func _build_hud() -> void:
 	top.add_child(heading)
 	objective_label = Label.new()
 	objective_label.position = Vector2(8, 21)
-	objective_label.text = "ЗАДАНИЕ: ПОГОВОРИ С ДВОРНИКОМ"
+	objective_label.text = "ЗАДАЧА: НАЙТИ СВИДЕТЕЛЕЙ"
 	objective_label.add_theme_color_override("font_color", Color("#e5a09a"))
 	objective_label.add_theme_font_size_override("font_size", 8)
 	top.add_child(objective_label)
@@ -396,7 +389,7 @@ func _show_intro() -> void:
 	sub.add_theme_font_size_override("font_size", 7)
 	box.add_child(sub)
 	intro_text = Label.new()
-	intro_text.text = "Казань, 1989 год. 06:42.\nРома, 23-летний сотрудник милиции, приезжает во двор после ночного конфликта. В кармане — служебное удостоверение, в голове — фамилия, которую он не может забыть. Осмотри двор, найди свидетелей и реши, насколько далеко ты готов зайти ради ответов.\n\nУПРАВЛЕНИЕ: стрелки / экранные кнопки. Удерживай «БЕГ», чтобы ускориться."
+	intro_text.text = "Казань, 1989 год. 06:42.\nВ третьем подъезде обнаружили тело. Рома, 23-летний сотрудник милиции, прибывает на место и начинает искать свидетелей. Во дворе ещё кто-то не спит. Осмотри квартиру, поговори с людьми и найди первую зацепку.\n\nУПРАВЛЕНИЕ: стрелки / экранные кнопки. Удерживай «БЕГ», чтобы ускориться."
 	intro_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	intro_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	intro_text.add_theme_color_override("font_color", CREAM)
