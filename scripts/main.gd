@@ -464,8 +464,8 @@ func _show_intro() -> void:
 	intro_canvas.add_child(intro_layer)
 	var box := VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	box.position = Vector2(-158, -126)
-	box.size = Vector2(316, 252)
+	box.position = Vector2(-158, -195)
+	box.size = Vector2(316, 390)
 	box.add_theme_constant_override("separation", 7)
 	intro_layer.add_child(box)
 	var kicker := Label.new()
@@ -492,19 +492,20 @@ func _show_intro() -> void:
 	rule.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	box.add_child(rule)
 	intro_text = Label.new()
-	intro_text.text = "Казань. Раннее утро. В третьем подъезде случилось то, о чём двор предпочитает молчать.\n\nРома, 23-летний сотрудник милиции, приезжает собрать показания. Для него это не просто очередное дело: фамилия, которую он может услышать сегодня, связана с прошлым его семьи.\n\nОсмотри двор, поговори с людьми и найди первую зацепку. Не торопись — здесь важна каждая мелочь.\n\nУПРАВЛЕНИЕ: экранные стрелки. Кнопка «БЕГ» ускоряет движение."
+	intro_text.text = "Казань. Раннее утро. В третьем подъезде случилось то, о чём двор предпочитает молчать.\n\nРома, 23-летний сотрудник милиции, приехал собрать показания. Одна фамилия может связать это дело с прошлым его семьи.\n\nОсмотри двор и поговори с людьми. Управление: экранные стрелки, «БЕГ» — ускорение."
 	intro_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	intro_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	intro_text.add_theme_color_override("font_color", CREAM)
-	intro_text.add_theme_font_size_override("font_size", 9)
+	intro_text.add_theme_font_size_override("font_size", 8)
 	box.add_child(intro_text)
 	intro_button = Button.new()
 	intro_button.text = "НАЧАТЬ РАССЛЕДОВАНИЕ"
-	intro_button.custom_minimum_size = Vector2(205, 32)
+	intro_button.custom_minimum_size = Vector2(230, 38)
 	intro_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_style_button(intro_button)
 	intro_button.pressed.connect(_start_game)
 	box.add_child(intro_button)
+	intro_button.grab_focus()
 
 func _start_game() -> void:
 	if is_instance_valid(player):
