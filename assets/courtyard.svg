@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" shape-rendering="crispEdges">
+<defs>
+ <pattern id="asphalt" width="32" height="24" patternUnits="userSpaceOnUse"><rect width="32" height="24" fill="#454747"/><path d="M3 6h8m9 13h5M24 3h3M5 20h3" stroke="#62615a" stroke-width="2" opacity=".55"/><path d="M14 2l-2 5 3 3-4 5" fill="none" stroke="#292e32" stroke-width="1"/></pattern>
+ <pattern id="tiles" width="32" height="26" patternUnits="userSpaceOnUse"><rect width="32" height="26" fill="#716c60"/><path d="M0 0H32M0 0V26" stroke="#99907c" stroke-width="2"/><path d="M2 2h27v21H2z" fill="none" stroke="#57564f" stroke-width="1"/></pattern>
+ <pattern id="brick" width="28" height="16" patternUnits="userSpaceOnUse"><rect width="28" height="16" fill="#68665e"/><path d="M0 0H28M0 8H28M14 0V8M0 8V16" stroke="#4d5150" stroke-width="2"/></pattern>
+ <pattern id="grass" width="18" height="16" patternUnits="userSpaceOnUse"><rect width="18" height="16" fill="#293c31"/><path d="M3 13l2-5 2 4m4 1 1-7 3 6" stroke="#526346" stroke-width="2"/></pattern>
+ <pattern id="grain" width="17" height="13" patternUnits="userSpaceOnUse"><path d="M2 3h1m8 6h2M5 11h1" stroke="#b0a28a" opacity=".22" stroke-width="1"/></pattern>
+</defs>
+<rect width="960" height="540" fill="#22262b"/>
+<rect x="0" y="0" width="960" height="540" fill="url(#asphalt)"/>
+<rect x="0" y="0" width="960" height="540" fill="url(#grain)"/>
+<!-- apartment blocks -->
+<g stroke="#171a1e" stroke-width="7">
+ <rect x="12" y="10" width="365" height="130" fill="url(#brick)"/><rect x="583" y="10" width="365" height="130" fill="url(#brick)"/>
+ <rect x="12" y="400" width="365" height="128" fill="url(#brick)"/><rect x="583" y="400" width="365" height="128" fill="url(#brick)"/>
+</g>
+<g fill="#252d34" stroke="#171d22" stroke-width="5">
+ <path d="M34 35h42v35H34zM91 35h42v35H91zM148 35h42v35h-42zM205 35h42v35h-42zM262 35h42v35h-42zM319 35h42v35h-42z"/>
+ <path d="M605 35h42v35h-42zM662 35h42v35h-42zM719 35h42v35h-42zM776 35h42v35h-42zM833 35h42v35h-42zM890 35h42v35h-42z"/>
+ <path d="M34 431h42v35H34zM91 431h42v35H91zM148 431h42v35h-42zM205 431h42v35h-42zM262 431h42v35h-42zM319 431h42v35h-42z"/>
+ <path d="M605 431h42v35h-42zM662 431h42v35h-42zM719 431h42v35h-42zM776 431h42v35h-42zM833 431h42v35h-42zM890 431h42v35h-42z"/>
+</g>
+<g fill="#d0a36b"><path d="M39 40h14v24H39zM153 40h14v24h-14zM267 40h14v24h-14zM610 40h14v24h-14zM724 40h14v24h-14zM895 40h14v24h-14zM39 436h14v24H39zM153 436h14v24h-14zM724 436h14v24h-14zM838 436h14v24h-14z"/></g>
+<g fill="#4b5b62"><path d="M58 40h13v24H58zM96 40h31v24H96zM210 40h31v24h-31zM324 40h31v24h-31zM667 40h31v24h-31zM781 40h31v24h-31zM838 40h31v24h-31z"/></g>
+<path d="M0 151H960v18H0zM0 379H960v18H0z" fill="#24282d"/>
+<path d="M0 169H960v210H0z" fill="#4b4d49"/>
+<path d="M0 169H960v5H0zM0 374H960v5H0z" fill="#a49a82"/>
+<rect x="307" y="197" width="346" height="151" fill="#56564f" stroke="#25282a" stroke-width="8"/>
+<rect x="315" y="205" width="330" height="135" fill="url(#tiles)"/>
+<!-- cracks and damp patches -->
+<g fill="none" stroke="#252e35" stroke-width="3" opacity=".8"><path d="M55 205l17 8-5 14 15 8M246 340l12-8 9 6 10-15M700 211l14 6-5 14 13 7M830 345l-12-9 4-13-11-7M470 177l-8 12 9 9-7 13"/></g>
+<g fill="#34434a" stroke="#829096" stroke-width="2"><path d="M390 357q21-10 44 0l-4 9q-23 7-42-1z"/><path d="M816 190q22-8 39 2l-6 8q-19 6-33-1z"/></g>
+<!-- doorway alcoves -->
+<g><rect x="415" y="128" width="80" height="34" fill="#282d31" stroke="#171a1d" stroke-width="5"/><rect x="424" y="134" width="62" height="25" fill="#8d8068"/><rect x="440" y="136" width="31" height="23" fill="#26323a"/><rect x="451" y="140" width="8" height="19" fill="#50636a"/><rect x="457" y="148" width="3" height="3" fill="#e7bc73"/>
+<rect x="415" y="382" width="80" height="33" fill="#282d31" stroke="#171a1d" stroke-width="5"/><rect x="424" y="387" width="62" height="24" fill="#8d8068"/><rect x="440" y="388" width="31" height="23" fill="#26323a"/></g>
+<!-- central paving -->
+<g stroke="#4d4c45" stroke-width="2"><path d="M347 207v132M379 207v132M411 207v132M443 207v132M475 207v132M507 207v132M539 207v132M571 207v132M603 207v132"/><path d="M315 231h330M315 257h330M315 283h330M315 309h330"/></g>
+<!-- red car -->
+<g transform="translate(110 252)"><rect x="-53" y="-25" width="106" height="50" rx="7" fill="#15191d" stroke="#0c1014" stroke-width="5"/><rect x="-48" y="-21" width="96" height="42" rx="6" fill="#9b3d3d" stroke="#d06a59" stroke-width="3"/><rect x="-25" y="-16" width="50" height="32" fill="#263b46" stroke="#161e24" stroke-width="4"/><path d="M-21 -12h18v24h-18M3 -12h18v24H3" fill="#526970"/><path d="M-47 -16h5v9h-5M42 -16h5v9h-5" fill="#f0ca7d"/><path d="M-47 9h5v8h-5M42 9h5v8h-5" fill="#b33e3b"/><rect x="-40" y="-28" width="18" height="6" fill="#101316"/><rect x="22" y="-28" width="18" height="6" fill="#101316"/><rect x="-40" y="22" width="18" height="6" fill="#101316"/><rect x="22" y="22" width="18" height="6" fill="#101316"/></g>
+<!-- second car -->
+<g transform="translate(793 291)"><rect x="-26" y="-47" width="52" height="94" rx="6" fill="#14191c" stroke="#0c1014" stroke-width="5"/><rect x="-22" y="-43" width="44" height="86" fill="#64716d" stroke="#a0a18d" stroke-width="2"/><rect x="-17" y="-30" width="34" height="25" fill="#273c45"/><rect x="-17" y="5" width="34" height="25" fill="#344b52"/><rect x="-19" y="-37" width="38" height="4" fill="#d3b78a"/><rect x="-23" y="34" width="8" height="5" fill="#d4ad6c"/><rect x="15" y="34" width="8" height="5" fill="#d4ad6c"/></g>
+<!-- bench -->
+<g transform="translate(350 247)"><rect x="-25" y="7" width="50" height="7" fill="#352b25"/><rect x="-23" y="-2" width="46" height="9" fill="#8d6240" stroke="#30251f" stroke-width="2"/><path d="M-22 3h44M-16 13v12M16 13v12" stroke="#292b29" stroke-width="4"/></g>
+<g transform="translate(600 306)"><rect x="-24" y="7" width="48" height="7" fill="#352b25"/><rect x="-22" y="-2" width="44" height="9" fill="#79583e" stroke="#30251f" stroke-width="2"/><path d="M-15 13v12M15 13v12" stroke="#292b29" stroke-width="4"/></g>
+<!-- bins -->
+<g transform="translate(269 291)"><rect x="-12" y="-1" width="24" height="26" fill="#53665e" stroke="#202a29" stroke-width="3"/><rect x="-15" y="-5" width="30" height="6" fill="#283634"/><path d="M-6 4v16M6 4v16" stroke="#35463e" stroke-width="2"/></g>
+<g transform="translate(692 220)"><rect x="-12" y="-1" width="24" height="26" fill="#52635a" stroke="#202a29" stroke-width="3"/><rect x="-15" y="-5" width="30" height="6" fill="#283634"/></g>
+<!-- bushes and lamps -->
+<g fill="url(#grass)" stroke="#1b2925" stroke-width="3"><path d="M42 181h72v22H42zM831 181h83v22h-83zM42 344h72v22H42zM831 344h83v22h-83z"/></g>
+<g><path d="M220 183v31" stroke="#202326" stroke-width="4"/><rect x="212" y="174" width="16" height="9" fill="#e7bd77" stroke="#3a3530" stroke-width="2"/><path d="M735 347v31" stroke="#202326" stroke-width="4"/><rect x="727" y="338" width="16" height="9" fill="#e7bd77" stroke="#3a3530" stroke-width="2"/></g>
+<!-- weeds and litter -->
+<g fill="#b2a18a"><path d="M165 315h7v3h-7zM184 325h4v4h-4zM748 244h8v3h-8zM866 319h5v4h-5zM297 188h6v4h-6zM566 354h8v3h-8z"/></g>
+<g fill="none" stroke="#a9a18d" stroke-width="2"><path d="M121 333l8-6 5 4M777 184l9 4 3-5M51 291l9-5 6 4"/></g>
+<rect x="0" y="0" width="960" height="540" fill="none" stroke="#15171b" stroke-width="8"/>
+</svg>
