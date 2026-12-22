@@ -5,6 +5,8 @@ const JANITOR := Vector2(230, 170)
 const NEIGHBOR := Vector2(250, 430)
 const CLUE := Vector2(620, 310)
 const CAR := Vector2(105, 120)
+const NIGHT_CONTACT := Vector2(260, 365)
+const NIGHT_CLUE := Vector2(178, 425)
 
 const INK := Color("#101116")
 const RED := Color("#e04443")
@@ -31,6 +33,8 @@ var dialogue_active := false
 var mission_stage := 0
 var clue_found := false
 var mission_finished := false
+var night_chapter := false
+var night_tint := 0.0
 var dialogue_result := ""
 var world_time := 0.0
 var world_characters: Array[Sprite2D] = []
@@ -74,6 +78,8 @@ func _update_near_target() -> void:
 	var neighbor_dist := player.position.distance_to(NEIGHBOR)
 	var clue_dist := player.position.distance_to(CLUE)
 	var car_dist := player.position.distance_to(CAR)
+	var contact_dist := player.position.distance_to(NIGHT_CONTACT)
+	var night_clue_dist := player.position.distance_to(NIGHT_CLUE)
 	if janitor_dist < 62 and janitor_dist < best and mission_stage == 0:
 		best = janitor_dist
 		near_target = "janitor"
@@ -83,14 +89,22 @@ func _update_near_target() -> void:
 	if neighbor_dist < 62 and neighbor_dist < best and mission_stage == 2:
 		best = neighbor_dist
 		near_target = "neighbor"
-	if car_dist < 72 and mission_stage == 3:
+	if car_dist < 72 and (mission_stage == 3 or mission_stage == 6):
 		near_target = "car"
+	if contact_dist < 62 and mission_stage == 4:
+		best = contact_dist
+		near_target = "contact"
+	if night_clue_dist < 58 and mission_stage == 5:
+		best = night_clue_dist
+		near_target = "night_clue"
 	action_button.visible = near_target != ""
 	match near_target:
 		"janitor": action_button.text = "ПОГОВОРИТЬ"
 		"clue": action_button.text = "ОСМОТРЕТЬ"
 		"neighbor": action_button.text = "ПОГОВОРИТЬ"
 		"car": action_button.text = "СЕСТЬ В МАШИНУ"
+		"contact": action_button.text = "ПОГОВОРИТЬ"
+		"night_clue": action_button.text = "ОСМОТРЕТЬ"
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -110,6 +124,7 @@ func _build_world() -> void:
 	add_child(background)
 	_add_world_character(JANITOR, "res://assets/janitor.svg", 0)
 	_add_world_character(NEIGHBOR, "res://assets/neighbor.svg", 0)
+	_add_world_character(NIGHT_CONTACT, "res://assets/janitor.svg", 0)
 	# Solid outer walls and room partitions. Door gaps remain open for exploration.
 	_add_obstacle(Rect2(348, 0, 16, 540))
 	_add_obstacle(Rect2(944, 0, 16, 540))
@@ -169,6 +184,11 @@ func _draw() -> void:
 	for y in range(0, 540, 4):
 		draw_rect(Rect2(0, y, 960, 1), Color("#090b10", 0.10))
 	_draw_rain_and_lighting()
+	if night_chapter:
+		draw_rect(Rect2(0, 0, 960, 540), Color("#111a38", 0.24))
+		for i in range(7):
+			var glow_x := 42.0 + float(i) * 137.0
+			draw_rect(Rect2(glow_x, 34, 18, 3), Color("#d85a65", 0.20))
 
 func _draw_rain_and_lighting() -> void:
 	# Тонкий дождь и затемнение по краям создают холодную атмосферу раннего утра.
@@ -493,10 +513,28 @@ func _advance_dialogue() -> void:
 			objective_label.text = "ЗАДАНИЕ: ВЕРНИСЬ К МАШИНЕ"
 		"night":
 			mission_stage = 4
-			journal_entries.append("07:02 — Решено проверить фамилию Климов по своим каналам.")
+			night_chapter = true
+			world_time = 0.0
+			player.position = Vector2(105, 220)
+			journal_entries.append("07:02 — Вечером Рома возвращается к арке. Он решил искать Климова без протокола.")
+			journal_text.text = _journal_contents()
+			objective_label.text = "НОВАЯ ГЛАВА: НАЙТИ СВЯЗНОГО У АРКИ"
+		"contact":
+			mission_stage = 5
+			journal_entries.append("23:18 — Связной подтвердил: Климов появлялся у старого дома.")
+			journal_text.text = _journal_contents()
+			objective_label.text = "ЗАДАНИЕ: ОСМОТРИ СВЁРТОК У СТЕНЫ"
+		"night_clue":
+			mission_stage = 6
+			journal_entries.append("23:21 — В свёртке найден адрес заброшенной мастерской.")
+			journal_text.text = _journal_contents()
+			objective_label.text = "ЗАДАНИЕ: ВЕРНИСЬ К МАШИНЕ"
+		"night_end":
+			mission_stage = 7
+			journal_entries.append("23:29 — Дело получило новый адрес. Рома больше не уверен, что сможет остановиться.")
 			journal_text.text = _journal_contents()
 			mission_finished = true
-			objective_label.text = "ДЕЛО 01 ЗАВЕРШЕНО  •  ПРОДОЛЖЕНИЕ СЛЕДУЕТ"
+			objective_label.text = "ГЛАВА 01 ЗАВЕРШЕНА  •  ПРОДОЛЖЕНИЕ СЛЕДУЕТ"
 	dialogue_result = ""
 	_update_near_target()
 
@@ -529,10 +567,27 @@ func _interact() -> void:
 				"Больше ничего не знаю. Пожалуйста, не записывайте мой адрес."
 			], "neighbor")
 		"car":
+			if mission_stage == 3:
+				_show_dialogue("РОМА", [
+					"Климов. Значит, ниточка всё-таки ведёт к нему.",
+					"Днём я буду искать его по документам. А ночью попробую выяснить, где он прячется."
+				], "night")
+			else:
+				_show_dialogue("РОМА", [
+					"Адрес старой мастерской. Теперь у меня есть место, куда можно вернуться.",
+					"Но это уже не служебное дело. И я понимаю, что перехожу черту."
+				], "night_end")
+		"contact":
+			_show_dialogue("СВЯЗНОЙ", [
+				"Ты поздно. Я не собираюсь тут долго торчать.",
+				"Климов пару раз спрашивал про старую мастерскую за трамвайным кольцом.",
+				"Я ничего не говорил. И ты меня здесь не видел."
+			], "contact")
+		"night_clue":
 			_show_dialogue("РОМА", [
-				"Климов. Значит, ниточка всё-таки ведёт к нему.",
-				"Днём я буду искать его по документам. А ночью попробую выяснить, где он прячется."
-			], "night")
+				"Свёрток. Внутри адрес и время, написанные от руки.",
+				"Теперь понятно, куда ведёт эта история."
+			], "night_clue")
 		_:
 			return
 
