@@ -4,6 +4,7 @@ const PlayerScene = preload("res://scenes/player.tscn")
 const JANITOR := Vector2(535, 270)
 const NEIGHBOR := Vector2(690, 260)
 const CLUE := Vector2(455, 150)
+const CAR := Vector2(110, 252)
 
 const INK := Color("#101116")
 const RED := Color("#e04443")
@@ -31,6 +32,7 @@ var clue_found := false
 var mission_finished := false
 var dialogue_result := ""
 var world_time := 0.0
+var clock_label: Label
 
 func _ready() -> void:
 	scale = Vector2(0.5, 0.5)
@@ -59,6 +61,7 @@ func _update_near_target() -> void:
 	var janitor_dist := player.global_position.distance_to(JANITOR)
 	var neighbor_dist := player.global_position.distance_to(NEIGHBOR)
 	var clue_dist := player.global_position.distance_to(CLUE)
+	var car_dist := player.global_position.distance_to(CAR)
 	if janitor_dist < 62 and janitor_dist < best and mission_stage == 0:
 		best = janitor_dist
 		near_target = "janitor"
@@ -68,11 +71,14 @@ func _update_near_target() -> void:
 	if neighbor_dist < 62 and neighbor_dist < best and mission_stage == 2:
 		best = neighbor_dist
 		near_target = "neighbor"
+	if car_dist < 72 and mission_stage == 3:
+		near_target = "car"
 	action_button.visible = near_target != ""
 	match near_target:
 		"janitor": action_button.text = "ПОГОВОРИТЬ"
 		"clue": action_button.text = "ОСМОТРЕТЬ"
 		"neighbor": action_button.text = "ПОГОВОРИТЬ"
+		"car": action_button.text = "СЕСТЬ В МАШИНУ"
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -417,11 +423,11 @@ func _advance_dialogue() -> void:
 			objective_label.text = "ЗАДАНИЕ: ПОГОВОРИ С СОСЕДКОЙ"
 		"neighbor":
 			mission_stage = 3
+			objective_label.text = "ЗАДАНИЕ: ВЕРНИСЬ К МАШИНЕ"
+		"night":
+			mission_stage = 4
 			mission_finished = true
-			objective_label.text = "ДЕЛО 01: ПЕРВЫЕ ЗАЦЕПКИ НАЙДЕНЫ"
-			dialogue_result = ""
-			_show_dialogue("РОМА", ["В рапорте будет только то, что я действительно видел.", "Но имя из её рассказа я уже где-то слышал. Похоже, это только начало."])
-			return
+			objective_label.text = "ДЕЛО 01 ЗАВЕРШЕНО  •  ПРОДОЛЖЕНИЕ СЛЕДУЕТ"
 	dialogue_result = ""
 	_update_near_target()
 
@@ -451,6 +457,11 @@ func _interact() -> void:
 				"Один назвал фамилию Климов. Второй сказал, что старые дела лучше не трогать.",
 				"Больше ничего не знаю. Пожалуйста, не записывайте мой адрес."
 			], "neighbor")
+		"car":
+			_show_dialogue("РОМА", [
+				"Климов. Значит, ниточка всё-таки ведёт к нему.",
+				"Днём я буду искать его по документам. А ночью попробую выяснить, где он прячется."
+			], "night")
 		_:
 			return
 
