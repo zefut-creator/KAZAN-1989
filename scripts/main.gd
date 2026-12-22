@@ -35,7 +35,7 @@ var clue_found := false
 var mission_finished := false
 var night_chapter := false
 var night_tint := 0.0
-var night_contact_sprite: Sprite2D
+var night_contact_sprite: Node2D
 var night_contact_blocker: StaticBody2D
 var dialogue_result := ""
 var world_time := 0.0
@@ -50,6 +50,7 @@ func _ready() -> void:
 	scale = Vector2(0.5, 0.5)
 	y_sort_enabled = true
 	_build_world()
+	_start_ambience()
 	player = PlayerScene.instantiate()
 	player.position = Vector2(510, 320)
 	player.set_physics_process(false)
@@ -57,6 +58,34 @@ func _ready() -> void:
 	_build_hud()
 	_build_touch_controls()
 	_show_intro()
+
+func _start_ambience() -> void:
+	# Procedurally synthesize a quiet loop of distant city hum and steady rain.
+	var sample_rate := 22050
+	var sample_count := sample_rate * 5
+	var bytes := PackedByteArray()
+	bytes.resize(sample_count * 2)
+	for i in range(sample_count):
+		var t := float(i) / float(sample_rate)
+		var rain := sin(float(i) * 12.9898) * 0.055 + sin(float(i) * 78.233) * 0.025
+		var distant_hum := sin(t * TAU * 54.0) * 0.018 + sin(t * TAU * 81.0) * 0.012
+		var low_wind := sin(t * TAU * 0.23) * 0.018
+		var sample_value := int(clampf(rain + distant_hum + low_wind, -0.12, 0.12) * 32767.0)
+		bytes.encode_s16(i * 2, sample_value)
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = sample_rate
+	stream.stereo = false
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_begin = 0
+	stream.loop_end = sample_count
+	stream.data = bytes
+	var ambience := AudioStreamPlayer.new()
+	ambience.name = "CityAmbience"
+	ambience.stream = stream
+	ambience.volume_db = -9.0
+	add_child(ambience)
+	ambience.play()
 
 func _process(delta: float) -> void:
 	world_time += delta
