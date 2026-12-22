@@ -32,6 +32,7 @@ var dialogue_result := ""
 var world_time := 0.0
 
 func _ready() -> void:
+	scale = Vector2(0.5, 0.5)
 	_build_world()
 	player = PlayerScene.instantiate()
 	player.position = Vector2(480, 315)
@@ -260,8 +261,8 @@ func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	var top := Panel.new()
-	top.position = Vector2(14, 12)
-	top.size = Vector2(390, 75)
+	top.position = Vector2(7, 6)
+	top.size = Vector2(210, 40)
 	var top_style := StyleBoxFlat.new()
 	top_style.bg_color = Color("#101116", 0.94)
 	top_style.border_color = RED
@@ -270,20 +271,20 @@ func _build_hud() -> void:
 	top.add_theme_stylebox_override("panel", top_style)
 	layer.add_child(top)
 	var heading := Label.new()
-	heading.position = Vector2(15, 8)
-	heading.text = "КАЗАНЬ / 1989     •     06:42"
+	heading.position = Vector2(8, 3)
+	heading.text = "КАЗАНЬ / 1989  •  06:42"
 	heading.add_theme_color_override("font_color", CREAM)
-	heading.add_theme_font_size_override("font_size", 16)
+	heading.add_theme_font_size_override("font_size", 10)
 	top.add_child(heading)
 	objective_label = Label.new()
-	objective_label.position = Vector2(15, 36)
+	objective_label.position = Vector2(8, 21)
 	objective_label.text = "ЗАДАНИЕ: ПОГОВОРИ С ДВОРНИКОМ"
 	objective_label.add_theme_color_override("font_color", Color("#e5a09a"))
-	objective_label.add_theme_font_size_override("font_size", 13)
+	objective_label.add_theme_font_size_override("font_size", 8)
 	top.add_child(objective_label)
 	dialogue_panel = Panel.new()
-	dialogue_panel.position = Vector2(215, 414)
-	dialogue_panel.size = Vector2(530, 108)
+	dialogue_panel.position = Vector2(106, 207)
+	dialogue_panel.size = Vector2(268, 58)
 	var dialog_style := StyleBoxFlat.new()
 	dialog_style.bg_color = Color("#101116", 0.97)
 	dialog_style.border_color = Color("#68605a")
@@ -293,16 +294,16 @@ func _build_hud() -> void:
 	dialogue_panel.visible = false
 	layer.add_child(dialogue_panel)
 	speaker_label = Label.new()
-	speaker_label.position = Vector2(15, 8)
+	speaker_label.position = Vector2(8, 3)
 	speaker_label.add_theme_color_override("font_color", RED)
-	speaker_label.add_theme_font_size_override("font_size", 14)
+	speaker_label.add_theme_font_size_override("font_size", 9)
 	dialogue_panel.add_child(speaker_label)
 	dialogue_label = Label.new()
-	dialogue_label.position = Vector2(15, 34)
-	dialogue_label.size = Vector2(495, 60)
+	dialogue_label.position = Vector2(8, 19)
+	dialogue_label.size = Vector2(250, 35)
 	dialogue_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dialogue_label.add_theme_color_override("font_color", CREAM)
-	dialogue_label.add_theme_font_size_override("font_size", 16)
+	dialogue_label.add_theme_font_size_override("font_size", 9)
 	dialogue_panel.add_child(dialogue_label)
 
 func _build_touch_controls() -> void:
@@ -312,21 +313,21 @@ func _build_touch_controls() -> void:
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(root)
-	_add_direction_button(root, "▲", Vector2(88, -166), Vector2.UP)
-	_add_direction_button(root, "◀", Vector2(18, -96), Vector2.LEFT)
-	_add_direction_button(root, "▼", Vector2(88, -96), Vector2.DOWN)
-	_add_direction_button(root, "▶", Vector2(158, -96), Vector2.RIGHT)
+	_add_direction_button(root, "▲", Vector2(42, -82), Vector2.UP)
+	_add_direction_button(root, "◀", Vector2(7, -47), Vector2.LEFT)
+	_add_direction_button(root, "▼", Vector2(42, -47), Vector2.DOWN)
+	_add_direction_button(root, "▶", Vector2(77, -47), Vector2.RIGHT)
 	action_button = Button.new()
 	action_button.text = "ДЕЙСТВИЕ"
-	action_button.size = Vector2(150, 62)
+	action_button.size = Vector2(78, 34)
 	action_button.anchor_left = 1.0
 	action_button.anchor_right = 1.0
 	action_button.anchor_top = 1.0
 	action_button.anchor_bottom = 1.0
-	action_button.offset_left = -178
-	action_button.offset_right = -18
-	action_button.offset_top = -100
-	action_button.offset_bottom = -28
+	action_button.offset_left = -91
+	action_button.offset_right = -8
+	action_button.offset_top = -51
+	action_button.offset_bottom = -10
 	action_button.visible = false
 	action_button.pressed.connect(_interact)
 	_style_button(action_button)
@@ -354,14 +355,14 @@ func _style_button(button: Button) -> void:
 func _add_direction_button(root: Control, caption: String, offset: Vector2, direction: Vector2) -> void:
 	var button := Button.new()
 	button.text = caption
-	button.size = Vector2(64, 64)
+	button.size = Vector2(32, 32)
 	button.anchor_top = 1.0
 	button.anchor_bottom = 1.0
 	button.offset_left = offset.x
-	button.offset_right = offset.x + 64
+	button.offset_right = offset.x + 32
 	button.offset_top = offset.y
-	button.offset_bottom = offset.y + 64
-	button.add_theme_font_size_override("font_size", 24)
+	button.offset_bottom = offset.y + 32
+	button.add_theme_font_size_override("font_size", 13)
 	_style_button(button)
 	button.button_down.connect(_set_touch_direction.bind(direction))
 	button.button_up.connect(_clear_touch_direction)
@@ -384,32 +385,32 @@ func _show_intro() -> void:
 	intro_layer.z_index = 100
 	var box := VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	box.position = Vector2(-260, -155)
-	box.size = Vector2(520, 310)
-	box.add_theme_constant_override("separation", 18)
+	box.position = Vector2(-145, -112)
+	box.size = Vector2(290, 224)
+	box.add_theme_constant_override("separation", 7)
 	intro_layer.add_child(box)
 	intro_title = Label.new()
 	intro_title.text = "КАЗАНЬ\n1989"
 	intro_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	intro_title.add_theme_color_override("font_color", RED)
-	intro_title.add_theme_font_size_override("font_size", 54)
+	intro_title.add_theme_font_size_override("font_size", 28)
 	box.add_child(intro_title)
 	var sub := Label.new()
 	sub.text = "ОДИН ГОРОД. ДВЕ ЖИЗНИ. НИ ОДНОГО ПРОСТОГО ВЫБОРА."
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_color_override("font_color", MUTED)
-	sub.add_theme_font_size_override("font_size", 12)
+	sub.add_theme_font_size_override("font_size", 7)
 	box.add_child(sub)
 	intro_text = Label.new()
 	intro_text.text = "Казань. Раннее утро.\nРома, 23-летний сотрудник милиции, приезжает во двор, где ночью произошёл конфликт. Для протокола это обычный вызов. Для него — ещё один след, ведущий к людям из прошлого его семьи."
 	intro_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	intro_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	intro_text.add_theme_color_override("font_color", CREAM)
-	intro_text.add_theme_font_size_override("font_size", 17)
+	intro_text.add_theme_font_size_override("font_size", 10)
 	box.add_child(intro_text)
 	intro_button = Button.new()
 	intro_button.text = "НАЧАТЬ ДЕЛО"
-	intro_button.custom_minimum_size = Vector2(220, 52)
+	intro_button.custom_minimum_size = Vector2(150, 30)
 	intro_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_style_button(intro_button)
 	intro_button.pressed.connect(_start_game)
