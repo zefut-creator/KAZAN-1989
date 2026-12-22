@@ -17,6 +17,7 @@ var objective_label: Label
 var dialogue_panel: Panel
 var speaker_label: Label
 var dialogue_label: Label
+var dialogue_portrait: TextureRect
 var action_button: Button
 var intro_layer: ColorRect
 var intro_canvas: CanvasLayer
@@ -245,14 +246,21 @@ func _build_hud() -> void:
 	dialogue_panel.add_theme_stylebox_override("panel", dialog_style)
 	dialogue_panel.visible = false
 	layer.add_child(dialogue_panel)
+	dialogue_portrait = TextureRect.new()
+	dialogue_portrait.position = Vector2(7, 17)
+	dialogue_portrait.size = Vector2(30, 36)
+	dialogue_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	dialogue_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	dialogue_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	dialogue_panel.add_child(dialogue_portrait)
 	speaker_label = Label.new()
-	speaker_label.position = Vector2(8, 3)
+	speaker_label.position = Vector2(43, 3)
 	speaker_label.add_theme_color_override("font_color", RED)
 	speaker_label.add_theme_font_size_override("font_size", 9)
 	dialogue_panel.add_child(speaker_label)
 	dialogue_label = Label.new()
-	dialogue_label.position = Vector2(8, 19)
-	dialogue_label.size = Vector2(250, 35)
+	dialogue_label.position = Vector2(43, 19)
+	dialogue_label.size = Vector2(210, 35)
 	dialogue_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dialogue_label.add_theme_color_override("font_color", CREAM)
 	dialogue_label.add_theme_font_size_override("font_size", 9)
@@ -424,6 +432,12 @@ func _show_dialogue(speaker: String, lines: Array[String], result: String = "") 
 		player.set_physics_process(false)
 	dialogue_panel.visible = true
 	speaker_label.text = speaker
+	var portrait_path := "res://assets/roma.svg"
+	if speaker == "ДВОРНИК":
+		portrait_path = "res://assets/janitor.svg"
+	elif speaker == "СОСЕДКА":
+		portrait_path = "res://assets/neighbor.svg"
+	dialogue_portrait.texture = load(portrait_path)
 	dialogue_label.text = dialogue_lines[0]
 	action_button.visible = true
 	action_button.text = "ДАЛЕЕ"
