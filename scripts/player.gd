@@ -40,4 +40,6 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_ellipse(Vector2(0, 15), Vector2(11, 4), Color(0.03, 0.04, 0.05, 0.48))
+	draw_set_transform(Vector2(0, 15), 0.0, Vector2(1.4, 0.45))
+	draw_circle(Vector2.ZERO, 8.0, Color(0.03, 0.04, 0.05, 0.48))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
