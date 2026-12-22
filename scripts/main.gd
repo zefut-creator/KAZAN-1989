@@ -80,66 +80,30 @@ func _unhandled_input(event: InputEvent) -> void:
 			_interact()
 
 func _build_world() -> void:
+	var background := Sprite2D.new()
+	background.texture = load("res://assets/courtyard.svg")
+	background.position = Vector2(480, 270)
+	background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	background.z_index = -100
+	add_child(background)
+	_add_world_character(JANITOR, "res://assets/janitor.svg", 0)
+	_add_world_character(NEIGHBOR, "res://assets/neighbor.svg", 0)
 	queue_redraw()
 
+func _add_world_character(at: Vector2, asset_path: String, layer: int) -> void:
+	var sprite := Sprite2D.new()
+	sprite.texture = load(asset_path)
+	sprite.position = at
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.z_index = layer
+	add_child(sprite)
+
 func _draw() -> void:
-	# Плотная ночная палитра: асфальт, холодные тени, тёплые окна.
-	draw_rect(Rect2(0, 0, 960, 540), Color("#22252b"))
-	draw_rect(Rect2(0, 0, 960, 540), Color("#35383a"))
-	for i in range(130):
-		var x := float((i * 137 + 29) % 950)
-		var y := float((i * 83 + 17) % 530)
-		draw_rect(Rect2(x, y, 2 + (i % 4), 2), Color("#77746b", 0.32))
-	# Четыре советских корпуса вокруг двора.
-	_draw_building(Rect2(18, 16, 365, 128), Color("#77766d"))
-	_draw_building(Rect2(577, 16, 365, 128), Color("#656d70"))
-	_draw_building(Rect2(18, 396, 365, 128), Color("#6e6b62"))
-	_draw_building(Rect2(577, 396, 365, 128), Color("#777066"))
-	# Бордюры и внутренний двор.
-	draw_rect(Rect2(0, 154, 960, 13), Color("#202329"))
-	draw_rect(Rect2(0, 373, 960, 13), Color("#202329"))
-	draw_rect(Rect2(0, 167, 960, 206), Color("#4a4d4b"))
-	draw_rect(Rect2(0, 167, 960, 5), Color("#a39a83"))
-	draw_rect(Rect2(0, 368, 960, 5), Color("#a39a83"))
-	# Плиточная дорожка в центре.
-	draw_rect(Rect2(315, 200, 330, 138), Color("#5e5d56"))
-	draw_rect(Rect2(321, 206, 318, 126), Color("#777165"))
-	for x in range(330, 640, 32):
-		draw_line(Vector2(x, 207), Vector2(x, 330), Color("#55544e", 0.8), 2)
-	for y in range(218, 332, 26):
-		draw_line(Vector2(323, y), Vector2(637, y), Color("#55544e", 0.8), 2)
-	# Пятна, трещины и лужи.
-	for i in range(28):
-		var x := float((i * 71 + 13) % 940)
-		var y := float(178 + ((i * 43 + 9) % 178))
-		draw_rect(Rect2(x, y, 8 + (i % 4) * 3, 2), Color("#8a8272", 0.35))
-	_draw_puddle(Vector2(420, 350))
-	_draw_puddle(Vector2(850, 190))
-	_draw_entrance(Vector2(455, 145))
-	_draw_entrance(Vector2(455, 396))
-	_draw_bench(Vector2(355, 246))
-	_draw_bench(Vector2(595, 305))
-	_draw_bin(Vector2(270, 292))
-	_draw_bin(Vector2(690, 220))
-	_draw_car(Vector2(115, 248), Color("#a13f3d"), false)
-	_draw_car(Vector2(790, 298), Color("#687a78"), true)
-	_draw_lamp(Vector2(220, 187))
-	_draw_lamp(Vector2(735, 350))
-	_draw_bush(Vector2(80, 178))
-	_draw_bush(Vector2(870, 178))
-	_draw_bush(Vector2(80, 365))
-	_draw_bush(Vector2(870, 365))
-	# NPC и интерактивная улика.
-	_draw_person(JANITOR, Color("#56624b"), Color("#282a2b"), false)
-	_draw_person(NEIGHBOR, Color("#7a4b4b"), Color("#342d31"), true)
+	# Подсветка интерактивной улики поверх готового пиксельного окружения.
 	if not clue_found:
 		_draw_clue(CLUE)
-	# Тонкие красные края как в криминальном неон-нуаре.
 	draw_rect(Rect2(0, 0, 960, 4), RED)
 	draw_rect(Rect2(0, 536, 960, 4), INK)
-	# Локальный свет фонарей.
-	_draw_light(Vector2(220, 187), 52)
-	_draw_light(Vector2(735, 350), 44)
 
 func _draw_building(r: Rect2, wall: Color) -> void:
 	draw_rect(Rect2(r.position + Vector2(6, 8), r.size), Color("#14161a", 0.65))
