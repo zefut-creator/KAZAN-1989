@@ -128,7 +128,9 @@ func _build_world() -> void:
 	_add_world_character(NEIGHBOR, "res://assets/neighbor.svg", 0)
 	_add_world_character(NIGHT_CONTACT, "res://assets/contact.svg", 0)
 	# Solid outer walls and room partitions. Door gaps remain open for exploration.
-	_add_obstacle(Rect2(348, 0, 16, 540))
+	_add_obstacle(Rect2(348, 0, 16, 118))
+	# Leave the entrance gap open so Roma can actually leave the building and reach the courtyard.
+	_add_obstacle(Rect2(348, 222, 16, 318))
 	_add_obstacle(Rect2(944, 0, 16, 540))
 	_add_obstacle(Rect2(348, 0, 612, 18))
 	_add_obstacle(Rect2(348, 462, 612, 16))
@@ -234,7 +236,7 @@ func _build_hud() -> void:
 	top.position = Vector2(7, 6)
 	top.size = Vector2(210, 40)
 	var top_style := StyleBoxFlat.new()
-	top_style.bg_color = Color("#101116", 0.94)
+	top_style.bg_color = Color("#0b0d13", 0.96)
 	top_style.border_color = RED
 	top_style.set_border_width_all(2)
 	top_style.set_corner_radius_all(0)
@@ -242,7 +244,7 @@ func _build_hud() -> void:
 	layer.add_child(top)
 	var heading := Label.new()
 	heading.position = Vector2(8, 3)
-	heading.text = "КАЗАНЬ / 1989  •  06:42"
+	heading.text = "КАЗАНЬ / 1989     •     06:42"
 	heading.add_theme_color_override("font_color", CREAM)
 	heading.add_theme_font_size_override("font_size", 10)
 	top.add_child(heading)
@@ -252,10 +254,29 @@ func _build_hud() -> void:
 	objective_label.add_theme_color_override("font_color", Color("#e5a09a"))
 	objective_label.add_theme_font_size_override("font_size", 8)
 	top.add_child(objective_label)
+	var chapter := Panel.new()
+	chapter.position = Vector2(350, 6)
+	chapter.size = Vector2(123, 30)
+	var chapter_style := StyleBoxFlat.new()
+	chapter_style.bg_color = Color("#0b0d13", 0.94)
+	chapter_style.border_color = Color("#71636a")
+	chapter_style.set_border_width_all(1)
+	chapter_style.set_corner_radius_all(0)
+	chapter.add_theme_stylebox_override("panel", chapter_style)
+	layer.add_child(chapter)
+	var chapter_text := Label.new()
+	chapter_text.position = Vector2(4, 4)
+	chapter_text.size = Vector2(113, 22)
+	chapter_text.text = "ГЛАВА 01  /  РАССЛЕДОВАНИЕ"
+	chapter_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	chapter_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	chapter_text.add_theme_color_override("font_color", Color("#d0c2b0"))
+	chapter_text.add_theme_font_size_override("font_size", 7)
+	chapter.add_child(chapter_text)
 	journal_button = Button.new()
 	journal_button.text = "ДЕЛО [J]"
-	journal_button.position = Vector2(408, 7)
-	journal_button.size = Vector2(64, 28)
+	journal_button.position = Vector2(408, 41)
+	journal_button.size = Vector2(64, 25)
 	journal_button.add_theme_font_size_override("font_size", 8)
 	_style_button(journal_button)
 	journal_button.pressed.connect(_toggle_journal)
@@ -264,7 +285,7 @@ func _build_hud() -> void:
 	journal_panel.position = Vector2(7, 51)
 	journal_panel.size = Vector2(230, 112)
 	var journal_style := StyleBoxFlat.new()
-	journal_style.bg_color = Color("#101116", 0.97)
+	journal_style.bg_color = Color("#0b0d13", 0.98)
 	journal_style.border_color = Color("#c49a62")
 	journal_style.set_border_width_all(2)
 	journal_style.set_corner_radius_all(0)
@@ -286,31 +307,31 @@ func _build_hud() -> void:
 	journal_text.text = _journal_contents()
 	journal_panel.add_child(journal_text)
 	dialogue_panel = Panel.new()
-	dialogue_panel.position = Vector2(106, 207)
-	dialogue_panel.size = Vector2(268, 58)
+	dialogue_panel.position = Vector2(10, 187)
+	dialogue_panel.size = Vector2(332, 72)
 	var dialog_style := StyleBoxFlat.new()
-	dialog_style.bg_color = Color("#101116", 0.97)
-	dialog_style.border_color = Color("#68605a")
+	dialog_style.bg_color = Color("#0b0d13", 0.98)
+	dialog_style.border_color = Color("#81716b")
 	dialog_style.set_border_width_all(2)
 	dialog_style.set_corner_radius_all(0)
 	dialogue_panel.add_theme_stylebox_override("panel", dialog_style)
 	dialogue_panel.visible = false
 	layer.add_child(dialogue_panel)
 	dialogue_portrait = TextureRect.new()
-	dialogue_portrait.position = Vector2(7, 17)
-	dialogue_portrait.size = Vector2(30, 36)
+	dialogue_portrait.position = Vector2(7, 16)
+	dialogue_portrait.size = Vector2(39, 49)
 	dialogue_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	dialogue_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	dialogue_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	dialogue_panel.add_child(dialogue_portrait)
 	speaker_label = Label.new()
-	speaker_label.position = Vector2(43, 3)
+	speaker_label.position = Vector2(53, 5)
 	speaker_label.add_theme_color_override("font_color", RED)
 	speaker_label.add_theme_font_size_override("font_size", 9)
 	dialogue_panel.add_child(speaker_label)
 	dialogue_label = Label.new()
-	dialogue_label.position = Vector2(43, 19)
-	dialogue_label.size = Vector2(210, 35)
+	dialogue_label.position = Vector2(53, 21)
+	dialogue_label.size = Vector2(270, 45)
 	dialogue_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dialogue_label.add_theme_color_override("font_color", CREAM)
 	dialogue_label.add_theme_font_size_override("font_size", 9)
@@ -411,39 +432,49 @@ func _show_intro() -> void:
 	intro_canvas.layer = 20
 	add_child(intro_canvas)
 	intro_layer = ColorRect.new()
-	intro_layer.color = Color("#090b10", 0.97)
+	intro_layer.color = Color("#08090f", 0.98)
 	intro_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	intro_layer.mouse_filter = Control.MOUSE_FILTER_STOP
 	intro_canvas.add_child(intro_layer)
-	intro_layer.z_index = 100
 	var box := VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	box.position = Vector2(-145, -126)
-	box.size = Vector2(290, 252)
+	box.position = Vector2(-158, -126)
+	box.size = Vector2(316, 252)
 	box.add_theme_constant_override("separation", 7)
 	intro_layer.add_child(box)
+	var kicker := Label.new()
+	kicker.text = "КАЗАНЬ • 1989                                      ДЕЛО № 01"
+	kicker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	kicker.add_theme_color_override("font_color", Color("#c5a17b"))
+	kicker.add_theme_font_size_override("font_size", 8)
+	box.add_child(kicker)
 	intro_title = Label.new()
-	intro_title.text = "КАЗАНЬ\n1989"
+	intro_title.text = "ТИХИЙ\nДВОР"
 	intro_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	intro_title.add_theme_color_override("font_color", RED)
-	intro_title.add_theme_font_size_override("font_size", 28)
+	intro_title.add_theme_color_override("font_color", Color("#e14d50"))
+	intro_title.add_theme_font_size_override("font_size", 34)
 	box.add_child(intro_title)
 	var sub := Label.new()
-	sub.text = "ОДИН ГОРОД. ДВЕ ЖИЗНИ. НИ ОДНОГО ПРОСТОГО ВЫБОРА."
+	sub.text = "ГЛАВА ПЕРВАЯ  /  06:42 УТРА"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.add_theme_color_override("font_color", MUTED)
-	sub.add_theme_font_size_override("font_size", 7)
+	sub.add_theme_color_override("font_color", Color("#9a9290"))
+	sub.add_theme_font_size_override("font_size", 9)
 	box.add_child(sub)
+	var rule := ColorRect.new()
+	rule.color = Color("#9d3d46")
+	rule.custom_minimum_size = Vector2(210, 2)
+	rule.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(rule)
 	intro_text = Label.new()
-	intro_text.text = "Казань, 1989 год. 06:42.\nВ третьем подъезде обнаружили тело. Рома, 23-летний сотрудник милиции, прибывает на место и начинает искать свидетелей. Во дворе ещё кто-то не спит. Осмотри квартиру, поговори с людьми и найди первую зацепку.\n\nУПРАВЛЕНИЕ: стрелки / экранные кнопки. Удерживай «БЕГ», чтобы ускориться."
+	intro_text.text = "Казань. Раннее утро. В третьем подъезде случилось то, о чём двор предпочитает молчать.\n\nРома, 23-летний сотрудник милиции, приезжает собрать показания. Для него это не просто очередное дело: фамилия, которую он может услышать сегодня, связана с прошлым его семьи.\n\nОсмотри двор, поговори с людьми и найди первую зацепку. Не торопись — здесь важна каждая мелочь.\n\nУПРАВЛЕНИЕ: экранные стрелки. Кнопка «БЕГ» ускоряет движение."
 	intro_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	intro_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	intro_text.add_theme_color_override("font_color", CREAM)
 	intro_text.add_theme_font_size_override("font_size", 9)
 	box.add_child(intro_text)
 	intro_button = Button.new()
-	intro_button.text = "НАЧАТЬ ДЕЛО"
-	intro_button.custom_minimum_size = Vector2(170, 32)
+	intro_button.text = "НАЧАТЬ РАССЛЕДОВАНИЕ"
+	intro_button.custom_minimum_size = Vector2(205, 32)
 	intro_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_style_button(intro_button)
 	intro_button.pressed.connect(_start_game)
