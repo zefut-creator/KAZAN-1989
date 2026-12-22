@@ -18,6 +18,7 @@ var speaker_label: Label
 var dialogue_label: Label
 var action_button: Button
 var intro_layer: ColorRect
+var intro_canvas: CanvasLayer
 var intro_title: Label
 var intro_text: Label
 var intro_button: Button
@@ -377,11 +378,14 @@ func _clear_touch_direction() -> void:
 		player.touch_direction = Vector2.ZERO
 
 func _show_intro() -> void:
+	intro_canvas = CanvasLayer.new()
+	intro_canvas.layer = 20
+	add_child(intro_canvas)
 	intro_layer = ColorRect.new()
 	intro_layer.color = Color("#090b10", 0.97)
 	intro_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	intro_layer.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(intro_layer)
+	intro_canvas.add_child(intro_layer)
 	intro_layer.z_index = 100
 	var box := VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -417,8 +421,9 @@ func _show_intro() -> void:
 	box.add_child(intro_button)
 
 func _start_game() -> void:
-	if is_instance_valid(intro_layer):
-		intro_layer.queue_free()
+	if is_instance_valid(intro_canvas):
+		intro_canvas.queue_free()
+	intro_canvas = null
 	intro_layer = null
 
 func _show_dialogue(speaker: String, lines: Array[String], result: String = "") -> void:
