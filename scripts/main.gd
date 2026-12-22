@@ -110,7 +110,19 @@ func _build_world() -> void:
 	add_child(background)
 	_add_world_character(JANITOR, "res://assets/janitor.svg", 0)
 	_add_world_character(NEIGHBOR, "res://assets/neighbor.svg", 0)
-	# Geometry is baked into the detailed top-down apartment map; NPCs remain solid.
+	# Solid outer walls and room partitions. Door gaps remain open for exploration.
+	_add_obstacle(Rect2(348, 0, 16, 540))
+	_add_obstacle(Rect2(944, 0, 16, 540))
+	_add_obstacle(Rect2(348, 0, 612, 18))
+	_add_obstacle(Rect2(348, 462, 612, 16))
+	_add_obstacle(Rect2(612, 18, 18, 210))
+	_add_obstacle(Rect2(612, 350, 18, 112))
+	_add_obstacle(Rect2(714, 18, 18, 215))
+	_add_obstacle(Rect2(714, 365, 18, 97))
+	_add_obstacle(Rect2(370, 118, 242, 10))
+	_add_obstacle(Rect2(370, 452, 242, 10))
+	_add_obstacle(Rect2(732, 132, 212, 10))
+	_add_obstacle(Rect2(732, 452, 212, 10))
 	queue_redraw()
 
 func _add_obstacle(rect: Rect2) -> void:
