@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" shape-rendering="crispEdges">
+<defs>
+ <pattern id="road" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#292633"/><path d="M3 5h3m13 14h5M8 25h2" stroke="#51404b" opacity=".6"/></pattern>
+ <pattern id="wood" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#542d32"/><path d="M0 4h16M0 12h16M4 0v4m8 8v4" stroke="#7b4144" stroke-width="1"/></pattern>
+ <pattern id="tile" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#55515a"/><path d="M0 0h16v16H0z" fill="none" stroke="#77717a" stroke-width="1"/></pattern>
+ <pattern id="carpet" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#662d39"/><path d="M0 0l12 12M12 0L0 12" stroke="#a34b59" stroke-width="1"/></pattern>
+ <pattern id="brick" width="20" height="12" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#34313c"/><path d="M0 0h20M0 6h20M10 0v6M0 6v6" stroke="#514554" stroke-width="1"/></pattern>
+</defs>
+<!-- street -->
+<rect width="960" height="540" fill="url(#road)"/>
+<rect x="0" y="0" width="330" height="540" fill="#302735"/>
+<path d="M0 0h330v540H0z" fill="url(#road)" opacity=".55"/>
+<!-- sidewalk and curb -->
+<path d="M0 0h18v540H0zM314 0h18v540h-18z" fill="#62535b"/>
+<path d="M18 0v540M314 0v540" stroke="#b17b79" stroke-width="3"/>
+<!-- street car -->
+<g transform="translate(105 120) rotate(18)"><rect x="-83" y="-38" width="166" height="76" rx="8" fill="#11131b" stroke="#9c5365" stroke-width="5"/><rect x="-75" y="-31" width="150" height="62" fill="#8d344d" stroke="#d16b7d" stroke-width="3"/><path d="M-37 -28h74v56h-74z" fill="#202b3b" stroke="#101720" stroke-width="5"/><path d="M-32 -23h30v46h-30M4 -23h30v46H4" fill="#536072"/><rect x="-80" y="-25" width="8" height="14" fill="#f3b46c"/><rect x="72" y="-25" width="8" height="14" fill="#f3b46c"/><rect x="-80" y="12" width="8" height="14" fill="#c74b65"/><rect x="72" y="12" width="8" height="14" fill="#c74b65"/><rect x="-55" y="-44" width="27" height="7" fill="#080a10"/><rect x="28" y="-44" width="27" height="7" fill="#080a10"/></g>
+<!-- sidewalk props -->
+<g><path d="M54 270h98v12H54z" fill="#2a2027"/><path d="M60 252h88v10H60zM60 266h88v10H60z" fill="#7e3b48" stroke="#291d25" stroke-width="3"/><path d="M70 278v17m68-17v17" stroke="#1a171d" stroke-width="5"/></g>
+<g transform="translate(255 300)"><rect x="-10" y="-27" width="20" height="50" fill="#24252a"/><rect x="-16" y="-31" width="32" height="7" fill="#d6a66b"/><path d="M-25 22h50l22 54h-94z" fill="#c78c56" opacity=".15"/></g>
+<!-- street bloodless debris and lamp -->
+<g fill="#b49b88"><path d="M42 355l16-5 5 9-15 5zM250 385l12-4 5 7-13 4zM190 190l10-4 4 7-12 3zM35 460l13-4 5 7-14 4z"/></g>
+<g fill="#202027" stroke="#8c4655" stroke-width="3"><rect x="28" y="30" width="50" height="34"/><rect x="252" y="28" width="40" height="44"/></g>
+<!-- apartment outer footprint -->
+<path d="M348 0H960V540H348z" fill="#151522" stroke="#0b0d16" stroke-width="12"/>
+<!-- bottom dark exterior building -->
+<path d="M348 470H960V540H348z" fill="url(#brick)" stroke="#6b5266" stroke-width="7"/>
+<g fill="#f0b65e" stroke="#25202b" stroke-width="5"><rect x="430" y="490" width="38" height="37"/><rect x="510" y="490" width="38" height="37"/><rect x="590" y="490" width="38" height="37"/><rect x="790" y="490" width="38" height="37"/><rect x="870" y="490" width="38" height="37"/></g>
+<!-- apartment floor -->
+<rect x="366" y="18" width="578" height="444" fill="#35252b"/>
+<!-- left apartment room -->
+<rect x="382" y="128" width="238" height="324" fill="url(#wood)" stroke="#a07a78" stroke-width="10"/>
+<rect x="394" y="140" width="214" height="300" fill="none" stroke="#251a21" stroke-width="4"/>
+<!-- rug, couch, table, TV, plant -->
+<rect x="427" y="258" width="126" height="96" fill="url(#carpet)" stroke="#a14c59" stroke-width="5"/>
+<rect x="403" y="184" width="65" height="82" fill="#241b20" stroke="#160f16" stroke-width="5"/><rect x="410" y="190" width="52" height="68" fill="#78434a"/><path d="M414 196h44M414 250h44" stroke="#b16b67" stroke-width="3"/>
+<rect x="493" y="170" width="78" height="38" fill="#211b23" stroke="#16131b" stroke-width="5"/><rect x="500" y="176" width="64" height="24" fill="#39404c"/><path d="M505 181h52" stroke="#798493" stroke-width="2"/>
+<rect x="570" y="224" width="30" height="30" fill="#39242b"/><path d="M585 224v-22m0 10l-12-9m12 12l12-10" stroke="#69784a" stroke-width="5"/>
+<rect x="448" y="382" width="42" height="27" fill="#5a392f" stroke="#21171c" stroke-width="4"/>
+<!-- corridor -->
+<path d="M620 18h105v444H620z" fill="url(#tile)" stroke="#8c6a75" stroke-width="9"/>
+<path d="M635 22v430M708 22v430" stroke="#25232d" stroke-width="4"/>
+<rect x="645" y="70" width="55" height="88" fill="#34252b" stroke="#a07877" stroke-width="5"/><path d="M651 77h43v74h-43z" fill="#58383b"/>
+<rect x="645" y="260" width="55" height="88" fill="#34252b" stroke="#a07877" stroke-width="5"/><path d="M651 267h43v74h-43z" fill="#58383b"/>
+<!-- right room / crime scene -->
+<rect x="725" y="142" width="219" height="310" fill="url(#wood)" stroke="#a07a78" stroke-width="10"/>
+<rect x="740" y="158" width="190" height="278" fill="none" stroke="#21181f" stroke-width="4"/>
+<rect x="760" y="184" width="62" height="42" fill="#312027" stroke="#140f17" stroke-width="5"/><rect x="768" y="192" width="46" height="26" fill="#7a4148"/>
+<rect x="842" y="183" width="72" height="55" fill="#241b21" stroke="#17121a" stroke-width="5"/><rect x="849" y="190" width="58" height="41" fill="#8c4b54"/>
+<rect x="880" y="280" width="42" height="88" fill="#c1aa91" stroke="#4a343c" stroke-width="5"/>
+<!-- dining table -->
+<rect x="795" y="330" width="76" height="57" fill="#754332" stroke="#21171d" stroke-width="6"/><rect x="805" y="338" width="56" height="41" fill="#986047"/><circle cx="833" cy="357" r="8" fill="#c8bba4"/>
+<path d="M782 345h13v25h-13m89-25h13v25h-13" stroke="#21171d" stroke-width="7"/>
+<!-- kitchen tile zone -->
+<rect x="740" y="20" width="190" height="108" fill="url(#tile)" stroke="#9c7a83" stroke-width="9"/>
+<rect x="758" y="35" width="55" height="72" fill="#33313b" stroke="#17151e" stroke-width="5"/><rect x="823" y="35" width="84" height="38" fill="#242832" stroke="#17151e" stroke-width="5"/><rect x="823" y="82" width="84" height="25" fill="#77716d" stroke="#29242b" stroke-width="4"/>
+<!-- walls, door openings and thresholds -->
+<g fill="#8d6d78" stroke="#17131d" stroke-width="5"><path d="M366 0h578v18H366z"/><path d="M366 452h258v18H366z"/><path d="M725 452h219v18H725z"/><path d="M366 18h16v434h-16z"/><path d="M928 18h16v434h-16z"/><path d="M610 128h18v104h-18z"/><path d="M610 350h18v102h-18z"/><path d="M715 142h18v92h-18z"/><path d="M715 365h18v87h-18z"/></g>
+<g fill="#25212a" stroke="#c28c8c" stroke-width="3"><rect x="468" y="448" width="62" height="8"/><rect x="654" y="448" width="48" height="8"/><rect x="827" y="448" width="55" height="8"/></g>
+<!-- room details -->
+<g fill="#34262b" stroke="#17131b" stroke-width="4"><rect x="385" y="26" width="68" height="70"/><rect x="468" y="26" width="68" height="70"/><rect x="551" y="26" width="68" height="70"/></g>
+<g fill="#d1a15d"><rect x="393" y="34" width="52" height="54"/><rect x="476" y="34" width="52" height="54"/><rect x="559" y="34" width="52" height="54"/></g>
+<!-- bloodless investigation marker stain represented as scattered red papers -->
+<g fill="#8c3547" opacity=".9"><path d="M754 268l25-8 8 12-28 10zM778 290l18-7 7 10-20 9zM740 304l14-5 5 8-15 6z"/></g>
+<!-- grunge and vignette -->
+<g fill="#17131c" opacity=".25"><path d="M0 0h960v18H0zM0 522h960v18H0zM0 0h14v540H0zM946 0h14v540h-14z"/></g>
+<rect width="960" height="540" fill="none" stroke="#100d16" stroke-width="9"/>
+</svg>
