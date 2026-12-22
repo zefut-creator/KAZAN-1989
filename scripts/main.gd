@@ -34,9 +34,14 @@ var dialogue_result := ""
 var world_time := 0.0
 var clock_label: Label
 var world_characters: Array[Sprite2D] = []
+var journal_panel: Panel
+var journal_text: Label
+var journal_button: Button
+var journal_open := false
+var journal_entries: Array[String] = ["06:42 — Прибыл во двор после ночного конфликта.", "Дворник утверждает, что видел записку у третьего подъезда."]
 
 func _ready() -> void:
-	scale = Vector2(0.5, 0.5)
+scale = Vector2(0.5, 0.5)
 	y_sort_enabled = true
 	_build_world()
 	player = PlayerScene.instantiate()
@@ -90,6 +95,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_E or event.keycode == KEY_ENTER or event.keycode == KEY_SPACE:
 			_interact()
+		elif event.keycode == KEY_J:
+			_toggle_journal()
+		elif event.keycode == KEY_ESCAPE:
+			_toggle_journal()
 
 func _build_world() -> void:
 	var background := Sprite2D.new()
@@ -183,6 +192,39 @@ func _build_hud() -> void:
 	objective_label.add_theme_color_override("font_color", Color("#e5a09a"))
 	objective_label.add_theme_font_size_override("font_size", 8)
 	top.add_child(objective_label)
+	journal_button = Button.new()
+	journal_button.text = "ДЕЛО [J]"
+	journal_button.position = Vector2(408, 7)
+	journal_button.size = Vector2(64, 28)
+	journal_button.add_theme_font_size_override("font_size", 8)
+	_style_button(journal_button)
+	journal_button.pressed.connect(_toggle_journal)
+	layer.add_child(journal_button)
+	journal_panel = Panel.new()
+	journal_panel.position = Vector2(7, 51)
+	journal_panel.size = Vector2(230, 112)
+	var journal_style := StyleBoxFlat.new()
+	journal_style.bg_color = Color("#101116", 0.97)
+	journal_style.border_color = Color("#c49a62")
+	journal_style.set_border_width_all(2)
+	journal_style.set_corner_radius_all(0)
+	journal_panel.add_theme_stylebox_override("panel", journal_style)
+	journal_panel.visible = false
+	layer.add_child(journal_panel)
+	var journal_heading := Label.new()
+	journal_heading.position = Vector2(8, 5)
+	journal_heading.text = "ЛИЧНОЕ ДЕЛО / №01"
+	journal_heading.add_theme_color_override("font_color", RED)
+	journal_heading.add_theme_font_size_override("font_size", 9)
+	journal_panel.add_child(journal_heading)
+	journal_text = Label.new()
+	journal_text.position = Vector2(8, 22)
+	journal_text.size = Vector2(212, 82)
+	journal_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	journal_text.add_theme_color_override("font_color", CREAM)
+	journal_text.add_theme_font_size_override("font_size", 8)
+	journal_text.text = _journal_contents()
+	journal_panel.add_child(journal_text)
 	dialogue_panel = Panel.new()
 	dialogue_panel.position = Vector2(106, 207)
 	dialogue_panel.size = Vector2(268, 58)
@@ -346,6 +388,22 @@ func _start_game() -> void:
 	intro_canvas = null
 	intro_layer = null
 
+func _journal_contents() -> String:
+	var result := ""
+	for entry in journal_entries:
+		result += "• " + entry + "\\n"
+	if clue_found:
+		result += "\\nЗАЦЕПКА: инициалы «В. К.»"
+	return result
+
+func _toggle_journal() -> void:
+	if not is_instance_valid(journal_panel):
+		return
+	journal_open = not journal_open
+	journal_panel.visible = journal_open
+	if journal_open:
+		journal_text.text = _journal_contents()
+
 func _show_dialogue(speaker: String, lines: Array[String], result: String = "") -> void:
 	dialogue_result = result
 	dialogue_lines = lines
@@ -394,6 +452,8 @@ func _interact() -> void:
 			], "janitor")
 		"clue":
 			clue_found = true
+			journal_entries.append("06:51 — Найден обрывок записки: адрес и инициалы «В. К.»")
+			journal_text.text = _journal_contents()
 			queue_redraw()
 			mission_stage = 2
 			objective_label.text = "ЗАДАНИЕ: ПОГОВОРИ С СОСЕДКОЙ"
