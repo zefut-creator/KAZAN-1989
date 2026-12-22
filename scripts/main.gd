@@ -46,6 +46,7 @@ scale = Vector2(0.5, 0.5)
 	_build_world()
 	player = PlayerScene.instantiate()
 	player.position = Vector2(480, 315)
+	player.set_physics_process(false)
 	add_child(player)
 	_build_hud()
 	_build_touch_controls()
@@ -130,6 +131,14 @@ func _add_obstacle(rect: Rect2) -> void:
 	add_child(body)
 
 func _add_world_character(at: Vector2, asset_path: String, layer: int) -> void:
+	var blocker := StaticBody2D.new()
+	blocker.position = at + Vector2(0, 7)
+	var blocker_shape := CollisionShape2D.new()
+	var blocker_circle := CircleShape2D.new()
+	blocker_circle.radius = 11.0
+	blocker_shape.shape = blocker_circle
+	blocker.add_child(blocker_shape)
+	add_child(blocker)
 	var sprite := Sprite2D.new()
 	sprite.texture = load(asset_path)
 	sprite.position = at
@@ -383,6 +392,8 @@ func _show_intro() -> void:
 	box.add_child(intro_button)
 
 func _start_game() -> void:
+	if is_instance_valid(player):
+		player.set_physics_process(true)
 	if is_instance_valid(intro_canvas):
 		intro_canvas.queue_free()
 	intro_canvas = null
@@ -409,6 +420,8 @@ func _show_dialogue(speaker: String, lines: Array[String], result: String = "") 
 	dialogue_lines = lines
 	dialogue_index = 0
 	dialogue_active = true
+	if is_instance_valid(player):
+		player.set_physics_process(false)
 	dialogue_panel.visible = true
 	speaker_label.text = speaker
 	dialogue_label.text = dialogue_lines[0]
@@ -421,6 +434,8 @@ func _advance_dialogue() -> void:
 		dialogue_label.text = dialogue_lines[dialogue_index]
 		return
 	dialogue_active = false
+	if is_instance_valid(player):
+		player.set_physics_process(true)
 	dialogue_panel.visible = false
 	match dialogue_result:
 		"janitor":
