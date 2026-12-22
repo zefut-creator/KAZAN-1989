@@ -11,3 +11,5 @@
 
 ## Текущий этап
 Основа проекта и первая тестовая сцена. Графика пока временная, оригинальный пиксель-арт будет добавлен позже.
+
+Android export uses the Godot 4.4-compatible Android SDK 34 and Build Tools 34.0.0 in GitHub Actions.
