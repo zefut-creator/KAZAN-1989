@@ -81,6 +81,12 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
 
+      - name: Install Python for audio generation
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3
+          python3 --version
+
       - name: Generate original soundtrack and city ambience
         run: |
           python3 tools/generate_audio.py
