@@ -163,6 +163,18 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 536, 960, 4), INK)
 	for y in range(0, 540, 4):
 		draw_rect(Rect2(0, y, 960, 1), Color("#090b10", 0.10))
+	_draw_rain_and_lighting()
+
+func _draw_rain_and_lighting() -> void:
+	# Тонкий дождь и затемнение по краям создают холодную атмосферу раннего утра.
+	for i in range(34):
+		var x := fposmod(float(i * 83) + world_time * 34.0, 960.0)
+		var y := fposmod(float(i * 47) + world_time * 92.0, 540.0)
+		draw_line(Vector2(x, y), Vector2(x - 3, y + 8), Color("#a9b8b8", 0.22), 1.0)
+	for i in range(5):
+		var alpha := 0.035 + float(i) * 0.018
+		draw_rect(Rect2(0, i * 4, 960, 4), Color("#080b10", alpha))
+		draw_rect(Rect2(0, 520 + i * 4, 960, 4), Color("#080b10", alpha))
 
 func _draw_objective_marker(pos: Vector2) -> void:
 	var bob := sin(world_time * 5.0) * 2.0
