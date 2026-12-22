@@ -33,6 +33,7 @@ var mission_finished := false
 var dialogue_result := ""
 var world_time := 0.0
 var clock_label: Label
+var world_characters: Array[Sprite2D] = []
 
 func _ready() -> void:
 	scale = Vector2(0.5, 0.5)
@@ -47,6 +48,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	world_time += delta
+	for character in world_characters:
+		if is_instance_valid(character):
+			var base_y: float = character.get_meta("base_y", character.position.y)
+			character.position.y = base_y + sin(world_time * 2.0 + character.position.x * 0.02) * 1.2
 	queue_redraw()
 	if not is_instance_valid(player) or intro_layer != null:
 		return
@@ -119,6 +124,8 @@ func _add_world_character(at: Vector2, asset_path: String, layer: int) -> void:
 	var sprite := Sprite2D.new()
 	sprite.texture = load(asset_path)
 	sprite.position = at
+	sprite.set_meta("base_y", at.y)
+	world_characters.append(sprite)
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sprite.z_index = layer
 	add_child(sprite)
@@ -211,6 +218,22 @@ func _build_touch_controls() -> void:
 	_add_direction_button(root, "◀", Vector2(7, -47), Vector2.LEFT)
 	_add_direction_button(root, "▼", Vector2(42, -47), Vector2.DOWN)
 	_add_direction_button(root, "▶", Vector2(77, -47), Vector2.RIGHT)
+	var sprint_button := Button.new()
+	sprint_button.text = "БЕГ"
+	sprint_button.size = Vector2(78, 27)
+	sprint_button.anchor_left = 1.0
+	sprint_button.anchor_right = 1.0
+	sprint_button.anchor_top = 1.0
+	sprint_button.anchor_bottom = 1.0
+	sprint_button.offset_left = -91
+	sprint_button.offset_right = -8
+	sprint_button.offset_top = -84
+	sprint_button.offset_bottom = -57
+	sprint_button.add_theme_font_size_override("font_size", 11)
+	_style_button(sprint_button)
+	sprint_button.button_down.connect(_set_sprinting.bind(true))
+	sprint_button.button_up.connect(_set_sprinting.bind(false))
+	root.add_child(sprint_button)
 	action_button = Button.new()
 	action_button.text = "ДЕЙСТВИЕ"
 	action_button.size = Vector2(78, 34)
@@ -270,6 +293,10 @@ func _clear_touch_direction() -> void:
 	if is_instance_valid(player):
 		player.touch_direction = Vector2.ZERO
 
+func _set_sprinting(value: bool) -> void:
+	if is_instance_valid(player):
+		player.set_sprinting(value)
+
 func _show_intro() -> void:
 	intro_canvas = CanvasLayer.new()
 	intro_canvas.layer = 20
@@ -299,7 +326,7 @@ func _show_intro() -> void:
 	sub.add_theme_font_size_override("font_size", 7)
 	box.add_child(sub)
 	intro_text = Label.new()
-	intro_text.text = "Казань. Раннее утро.\nРома, 23-летний сотрудник милиции, приезжает во двор, где ночью произошёл конфликт. Для протокола это обычный вызов. Для него — ещё один след, ведущий к людям из прошлого его семьи."
+	intro_text.text = "Казань, 1989 год. 06:42.\nРома, 23-летний сотрудник милиции, приезжает во двор после ночного конфликта. В кармане — служебное удостоверение, в голове — фамилия, которую он не может забыть. Осмотри двор, найди свидетелей и реши, насколько далеко ты готов зайти ради ответов.\n\nУПРАВЛЕНИЕ: стрелки / экранные кнопки. Удерживай «БЕГ», чтобы ускориться."
 	intro_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	intro_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	intro_text.add_theme_color_override("font_color", CREAM)
