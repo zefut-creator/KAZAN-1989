@@ -19,6 +19,17 @@ jobs:
           mkdir -p ~/.local/share/godot/export_templates ~/.config
           mv /root/.config/godot ~/.config/godot
           mv /root/.local/share/godot/export_templates/4.4.1.stable ~/.local/share/godot/export_templates/4.4.1.stable
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.4.1.stable"
+          if [ ! -s "$TEMPLATE_DIR/android_debug.apk" ] || [ ! -s "$TEMPLATE_DIR/android_release.apk" ]; then
+            echo "Godot Android export templates are missing; downloading official 4.4.1 templates."
+            curl -fL "https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz" -o /tmp/godot_export_templates.tpz
+            mkdir -p /tmp/godot_export_templates
+            unzip -oq /tmp/godot_export_templates.tpz -d /tmp/godot_export_templates
+            mkdir -p "$TEMPLATE_DIR"
+            cp /tmp/godot_export_templates/templates/android_debug.apk "$TEMPLATE_DIR/"
+            cp /tmp/godot_export_templates/templates/android_release.apk "$TEMPLATE_DIR/"
+          fi
+          ls -lh "$TEMPLATE_DIR/android_debug.apk" "$TEMPLATE_DIR/android_release.apk"
 
       - name: Configure Android SDK paths
         shell: bash
