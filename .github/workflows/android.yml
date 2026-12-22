@@ -20,6 +20,37 @@ jobs:
           mv /root/.config/godot ~/.config/godot
           mv /root/.local/share/godot/export_templates/4.4.1.stable ~/.local/share/godot/export_templates/4.4.1.stable
 
+      - name: Configure Android SDK paths
+        run: |
+          JAVA_DIR="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"
+          SETTINGS="$HOME/.config/godot/editor_settings-4.4.tres"
+          echo "JAVA_DIR=$JAVA_DIR"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          test -x "$JAVA_DIR/bin/java"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          python3 - "$SETTINGS" "$ANDROID_HOME" "$JAVA_DIR" <<'PY'
+          import pathlib, re, sys
+          path = pathlib.Path(sys.argv[1])
+          android, java = sys.argv[2], sys.argv[3]
+          text = path.read_text() if path.exists() else '[gd_resource type="EditorSettings" format=3]\n\n[resource]\n'
+          values = {
+              "export/android/android_sdk_path": android,
+              "export/android/java_sdk_path": java,
+          }
+          for key, value in values.items():
+              line = f'{key} = "{value}"'
+              pattern = rf'(?m)^{re.escape(key)}\s*=.*$'
+              if re.search(pattern, text):
+                  text = re.sub(pattern, lambda _: line, text)
+              else:
+                  if "[resource]" not in text:
+                      text += "\n[resource]\n"
+                  text = text.rstrip() + "\n" + line + "\n"
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_text(text)
+          print(text)
+          PY
+
       - name: Create Android debug keystore
         run: |
           rm -f /root/debug.keystore
