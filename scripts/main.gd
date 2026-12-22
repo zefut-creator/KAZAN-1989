@@ -60,30 +60,19 @@ func _ready() -> void:
 	_show_intro()
 
 func _start_ambience() -> void:
-	# Procedurally synthesize a quiet loop of distant city hum and steady rain.
-	var sample_rate := 22050
-	var sample_count := sample_rate * 5
-	var bytes := PackedByteArray()
-	bytes.resize(sample_count * 2)
-	for i in range(sample_count):
-		var t := float(i) / float(sample_rate)
-		var rain := sin(float(i) * 12.9898) * 0.055 + sin(float(i) * 78.233) * 0.025
-		var distant_hum := sin(t * TAU * 54.0) * 0.018 + sin(t * TAU * 81.0) * 0.012
-		var low_wind := sin(t * TAU * 0.23) * 0.018
-		var sample_value := int(clampf(rain + distant_hum + low_wind, -0.12, 0.12) * 32767.0)
-		bytes.encode_s16(i * 2, sample_value)
-	var stream := AudioStreamWAV.new()
-	stream.format = AudioStreamWAV.FORMAT_16_BITS
-	stream.mix_rate = sample_rate
-	stream.stereo = false
-	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	stream.loop_begin = 0
-	stream.loop_end = sample_count
-	stream.data = bytes
+	# Original, locally generated soundtrack and city ambience.
+	var music := AudioStreamPlayer.new()
+	music.name = "KazanNoirSoundtrack"
+	music.stream = load("res://assets/audio/01_kazan_noir_theme.wav")
+	music.volume_db = -17.0
+	music.bus = "Master"
+	add_child(music)
+	music.play()
 	var ambience := AudioStreamPlayer.new()
-	ambience.name = "CityAmbience"
-	ambience.stream = stream
-	ambience.volume_db = -9.0
+	ambience.name = "KazanRainAndCity"
+	ambience.stream = load("res://assets/audio/02_kazan_rain_city.wav")
+	ambience.volume_db = -13.0
+	ambience.bus = "Master"
 	add_child(ambience)
 	ambience.play()
 

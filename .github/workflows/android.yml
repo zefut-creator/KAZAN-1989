@@ -81,6 +81,11 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
 
+      - name: Generate original soundtrack and city ambience
+        run: |
+          python3 tools/generate_audio.py
+          ls -lh assets/audio/
+
       - name: Import project resources
         run: godot --headless --editor --path . --quit
 
