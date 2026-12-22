@@ -43,6 +43,14 @@ jobs:
           fi
           cat "$SETTINGS"
 
+      - name: Install Android SDK platform and build tools
+        shell: bash
+        run: |
+          yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses
+          yes | sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0"
+          ls -la "$ANDROID_HOME/platforms"
+          ls -la "$ANDROID_HOME/build-tools"
+
       - name: Create Android debug keystore
         run: |
           rm -f /root/debug.keystore
