@@ -22,6 +22,7 @@ jobs:
 
       - name: Create Android debug keystore
         run: |
+          rm -f /root/debug.keystore
           keytool -genkeypair -v \
             -keystore /root/debug.keystore \
             -storepass android \
