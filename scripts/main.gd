@@ -28,6 +28,7 @@ var dialogue_active := false
 var mission_stage := 0
 var clue_found := false
 var mission_finished := false
+var dialogue_result := ""
 var world_time := 0.0
 
 func _ready() -> void:
@@ -419,7 +420,8 @@ func _start_game() -> void:
 		intro_layer.queue_free()
 	intro_layer = null
 
-func _show_dialogue(speaker: String, lines: Array[String]) -> void:
+func _show_dialogue(speaker: String, lines: Array[String], result: String = "") -> void:
+	dialogue_result = result
 	dialogue_lines = lines
 	dialogue_index = 0
 	dialogue_active = true
@@ -436,15 +438,21 @@ func _advance_dialogue() -> void:
 		return
 	dialogue_active = false
 	dialogue_panel.visible = false
-	if mission_stage == 0:
-		mission_stage = 1
-		objective_label.text = "ЗАДАНИЕ: ОСМОТРИ ПОДЪЕЗД №3"
-	elif mission_stage == 2:
-		mission_stage = 3
-		mission_finished = true
-		objective_label.text = "ДЕЛО 01: ПЕРВЫЕ ЗАЦЕПКИ НАЙДЕНЫ"
-		_show_dialogue("РОМА", ["В рапорте будет только то, что я действительно видел.", "Но имя из её рассказа я уже где-то слышал. Похоже, это только начало."])
-		return
+	match dialogue_result:
+		"janitor":
+			mission_stage = 1
+			objective_label.text = "ЗАДАНИЕ: ОСМОТРИ ПОДЪЕЗД №3"
+		"clue":
+			mission_stage = 2
+			objective_label.text = "ЗАДАНИЕ: ПОГОВОРИ С СОСЕДКОЙ"
+		"neighbor":
+			mission_stage = 3
+			mission_finished = true
+			objective_label.text = "ДЕЛО 01: ПЕРВЫЕ ЗАЦЕПКИ НАЙДЕНЫ"
+			dialogue_result = ""
+			_show_dialogue("РОМА", ["В рапорте будет только то, что я действительно видел.", "Но имя из её рассказа я уже где-то слышал. Похоже, это только начало."])
+			return
+	dialogue_result = ""
 	_update_near_target()
 
 func _interact() -> void:
@@ -457,7 +465,7 @@ func _interact() -> void:
 				"Ты из участка? Хорошо, что приехали. Тут ночью опять шум подняли.",
 				"Я лиц не разглядел. Только заметил: кто-то оставил бумажку возле третьего подъезда.",
 				"Я туда не полез. Мне своих проблем хватает."
-			])
+			], "janitor")
 		"clue":
 			clue_found = true
 			queue_redraw()
@@ -466,13 +474,13 @@ func _interact() -> void:
 			_show_dialogue("РОМА", [
 				"Обрывок записки. На нём адрес и две буквы — «В. К.»",
 				"Похоже на зацепку. Надо спросить женщину у машины: дворник сказал, она видела ночной спор."
-			])
+			], "clue")
 		"neighbor":
 			_show_dialogue("СОСЕДКА", [
 				"Я не хочу неприятностей. Просто ночью двое громко спорили у арки.",
 				"Один назвал фамилию Климов. Второй сказал, что старые дела лучше не трогать.",
 				"Больше ничего не знаю. Пожалуйста, не записывайте мой адрес."
-			])
+			], "neighbor")
 		_:
 			return
 
