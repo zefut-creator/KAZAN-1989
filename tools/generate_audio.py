@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate original, loopable audio assets for KAZAN: 1989 using only Python stdlib."""
 import math
+import bisect
 import os
 import random
 import wave
@@ -45,6 +46,7 @@ BELLS = [
     (68, 196.00), (83, 220.00), (99, 293.66), (117, 261.63),
     (133, 220.00), (151, 246.94), (166, 196.00),
 ]
+BELL_STARTS = [item[0] for item in BELLS]
 def soundtrack(frame, total):
     t = frame / RATE
     section = min(3, int(t / 45))
@@ -63,9 +65,11 @@ def soundtrack(frame, total):
     pulse = max(0.0, 1.0 - pulse_phase / 0.18)
     value += pulse * math.sin(2 * math.pi * 55 * t) * 0.055
     # Sparse bell tones, each with a long natural decay.
-    for start, freq in BELLS:
+    bell_index = bisect.bisect_right(BELL_STARTS, t) - 1
+    if bell_index >= 0:
+        start, freq = BELLS[bell_index]
         age = t - start
-        if 0.0 <= age < 9.0:
+        if age < 9.0:
             env = math.exp(-age * 0.55) * (1.0 - math.exp(-age * 2.0))
             value += (math.sin(2 * math.pi * freq * age)
                       + 0.34 * math.sin(2 * math.pi * freq * 2.01 * age)
