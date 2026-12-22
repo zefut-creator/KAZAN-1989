@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var move_speed: float = 155.0
+@export var move_speed: float = 300.0
 var touch_direction := Vector2.ZERO
 var facing := Vector2.DOWN
 
