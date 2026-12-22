@@ -172,11 +172,16 @@ func _draw() -> void:
 	# Подсветка интерактивной улики поверх готового пиксельного окружения.
 	if not clue_found:
 		_draw_clue(CLUE)
+	if night_chapter and mission_stage == 5:
+		_draw_clue(NIGHT_CLUE)
 	var marker_position := JANITOR
 	match mission_stage:
 		1: marker_position = CLUE
 		2: marker_position = NEIGHBOR
 		3: marker_position = CAR
+		4: marker_position = NIGHT_CONTACT
+		5: marker_position = NIGHT_CLUE
+		6: marker_position = CAR
 		_: marker_position = JANITOR
 	_draw_objective_marker(marker_position)
 	draw_rect(Rect2(0, 0, 960, 4), RED)
