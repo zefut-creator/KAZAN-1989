@@ -45,6 +45,9 @@ var journal_text: Label
 var journal_button: Button
 var journal_open := false
 var journal_entries: Array[String] = ["06:42 — Прибыл к третьему подъезду после ночного конфликта."]
+var joystick_touch_index := -1
+var joystick_knob: Panel
+var joystick_center := Vector2.ZERO
 
 func _ready() -> void:
 	scale = Vector2(0.5, 0.5)
@@ -369,11 +372,39 @@ func _build_touch_controls() -> void:
 	add_child(layer)
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(root)
-	_add_direction_button(root, "▲", Vector2(42, -82), Vector2.UP)
-	_add_direction_button(root, "◀", Vector2(7, -47), Vector2.LEFT)
-	_add_direction_button(root, "▼", Vector2(42, -47), Vector2.DOWN)
-	_add_direction_button(root, "▶", Vector2(77, -47), Vector2.RIGHT)
+	# Hotline Miami-style mobile layout: analogue movement pad on the left,
+	# compact action controls on the right.
+	var base := Panel.new()
+	base.name = "MovementJoystick"
+	base.anchor_left = 0.0
+	base.anchor_right = 0.0
+	base.anchor_top = 1.0
+	base.anchor_bottom = 1.0
+	base.offset_left = 18
+	base.offset_right = 130
+	base.offset_top = -130
+	base.offset_bottom = -18
+	var base_style := StyleBoxFlat.new()
+	base_style.bg_color = Color("#151922", 0.58)
+	base_style.border_color = Color("#c7b69c", 0.78)
+	base_style.set_border_width_all(2)
+	base_style.set_corner_radius_all(56)
+	base.add_theme_stylebox_override("panel", base_style)
+	root.add_child(base)
+	joystick_knob = Panel.new()
+	joystick_knob.name = "JoystickKnob"
+	joystick_knob.size = Vector2(42, 42)
+	var knob_style := StyleBoxFlat.new()
+	knob_style.bg_color = Color("#d6c6aa", 0.78)
+	knob_style.border_color = Color("#f0e3ca", 0.9)
+	knob_style.set_border_width_all(2)
+	knob_style.set_corner_radius_all(24)
+	joystick_knob.add_theme_stylebox_override("panel", knob_style)
+	root.add_child(joystick_knob)
+	joystick_center = Vector2(74, get_viewport_rect().size.y - 74)
+	joystick_knob.position = joystick_center - joystick_knob.size * 0.5
 	var sprint_button := Button.new()
 	sprint_button.text = "БЕГ"
 	sprint_button.size = Vector2(78, 27)
@@ -392,19 +423,42 @@ func _build_touch_controls() -> void:
 	root.add_child(sprint_button)
 	action_button = Button.new()
 	action_button.text = "ДЕЙСТВИЕ"
-	action_button.size = Vector2(78, 34)
+	action_button.size = Vector2(88, 40)
 	action_button.anchor_left = 1.0
 	action_button.anchor_right = 1.0
 	action_button.anchor_top = 1.0
 	action_button.anchor_bottom = 1.0
-	action_button.offset_left = -91
+	action_button.offset_left = -101
 	action_button.offset_right = -8
-	action_button.offset_top = -51
-	action_button.offset_bottom = -10
+	action_button.offset_top = -52
+	action_button.offset_bottom = -8
 	action_button.visible = false
 	action_button.pressed.connect(_interact)
 	_style_button(action_button)
 	root.add_child(action_button)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		if event.pressed and joystick_touch_index == -1 and event.position.distance_to(joystick_center) < 92.0:
+			joystick_touch_index = event.index
+			_update_virtual_joystick(event.position)
+		elif not event.pressed and event.index == joystick_touch_index:
+			joystick_touch_index = -1
+			if is_instance_valid(player):
+				player.touch_direction = Vector2.ZERO
+			if is_instance_valid(joystick_knob):
+				joystick_knob.position = joystick_center - joystick_knob.size * 0.5
+	elif event is InputEventScreenDrag and event.index == joystick_touch_index:
+		_update_virtual_joystick(event.position)
+
+func _update_virtual_joystick(screen_position: Vector2) -> void:
+	var offset := screen_position - joystick_center
+	if offset.length() > 48.0:
+		offset = offset.normalized() * 48.0
+	if is_instance_valid(player):
+		player.touch_direction = offset / 48.0
+	if is_instance_valid(joystick_knob):
+		joystick_knob.position = joystick_center + offset - joystick_knob.size * 0.5
 
 func _style_button(button: Button) -> void:
 	button.add_theme_color_override("font_color", CREAM)
