@@ -309,8 +309,8 @@ func _show_intro() -> void:
 	intro_layer.z_index = 100
 	var box := VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	box.position = Vector2(-145, -112)
-	box.size = Vector2(290, 224)
+	box.position = Vector2(-145, -126)
+	box.size = Vector2(290, 252)
 	box.add_theme_constant_override("separation", 7)
 	intro_layer.add_child(box)
 	intro_title = Label.new()
@@ -330,11 +330,11 @@ func _show_intro() -> void:
 	intro_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	intro_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	intro_text.add_theme_color_override("font_color", CREAM)
-	intro_text.add_theme_font_size_override("font_size", 10)
+	intro_text.add_theme_font_size_override("font_size", 9)
 	box.add_child(intro_text)
 	intro_button = Button.new()
 	intro_button.text = "НАЧАТЬ ДЕЛО"
-	intro_button.custom_minimum_size = Vector2(150, 30)
+	intro_button.custom_minimum_size = Vector2(170, 32)
 	intro_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_style_button(intro_button)
 	intro_button.pressed.connect(_start_game)
