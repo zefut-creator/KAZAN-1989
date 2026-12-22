@@ -65,4 +65,35 @@
 <!-- grunge and vignette -->
 <g fill="#17131c" opacity=".25"><path d="M0 0h960v18H0zM0 522h960v18H0zM0 0h14v540H0zM946 0h14v540h-14z"/></g>
 <rect width="960" height="540" fill="none" stroke="#100d16" stroke-width="9"/>
+
+<!-- expanded 1989 street dressing: archway, telephone, bins, manhole, posters -->
+<g shape-rendering="crispEdges">
+ <path d="M205 0h93v540h-93z" fill="#27222e" opacity=".36"/>
+ <path d="M218 178h80v12h-80zM218 178v95h12v-83h56v83h12v-95z" fill="#16141d" stroke="#76515c" stroke-width="4"/>
+ <path d="M236 191h44v70h-44z" fill="#151720"/><path d="M242 197h32v58h-32z" fill="#35313c"/>
+ <path d="M252 197v58" stroke="#a45d66" stroke-width="2"/>
+ <g transform="translate(35 205)"><rect x="0" y="0" width="38" height="66" fill="#24232b" stroke="#11121a" stroke-width="4"/><rect x="5" y="7" width="28" height="42" fill="#39404a"/><rect x="9" y="12" width="20" height="30" fill="#69717a"/><rect x="11" y="54" width="16" height="7" fill="#d0a15f"/><path d="M19 -12v12m-9-12h18" stroke="#c18c68" stroke-width="4"/></g>
+ <g transform="translate(264 60)"><path d="M0 0h34v42H0z" fill="#3b3038" stroke="#14131b" stroke-width="4"/><path d="M5 5h24v30H5z" fill="#b64d58"/><path d="M9 10h16M9 16h13M9 22h17" stroke="#f0c49a" stroke-width="2"/></g>
+ <g transform="translate(32 395)"><ellipse cx="28" cy="8" rx="26" ry="9" fill="#11131a"/><rect x="2" y="8" width="52" height="36" fill="#34303a" stroke="#17151d" stroke-width="4"/><path d="M2 18h52M2 29h52" stroke="#5b535c" stroke-width="3"/><rect x="8" y="4" width="40" height="7" fill="#8e5860"/></g>
+ <g transform="translate(215 455)"><circle cx="25" cy="25" r="22" fill="#171922" stroke="#9c8c84" stroke-width="4"/><circle cx="25" cy="25" r="15" fill="none" stroke="#62616a" stroke-width="3"/><path d="M10 25h30M25 10v30M15 15l20 20M35 15L15 35" stroke="#5b5963" stroke-width="2"/></g>
+ <g fill="#181720" stroke="#8a5963" stroke-width="3"><rect x="80" y="28" width="54" height="44"/><rect x="145" y="28" width="42" height="44"/></g>
+ <g fill="#d1a06d"><rect x="87" y="35" width="40" height="30"/><rect x="152" y="35" width="28" height="30"/></g>
+ <g fill="#342a31"><path d="M15 318h40v7H15zM19 326h32v5H19zM23 334h24v5H23z"/><path d="M160 40h6v36h-6z"/></g>
+ <!-- room furniture detail and warm pools of light -->
+ <g opacity=".95">
+  <rect x="407" y="286" width="42" height="55" fill="#a05a4d" stroke="#2a1b22" stroke-width="5"/>
+  <path d="M412 293h32M412 302h32M412 311h32M412 320h32" stroke="#d28b6e" stroke-width="2"/>
+  <rect x="557" y="370" width="42" height="47" fill="#32252d" stroke="#17131b" stroke-width="5"/>
+  <path d="M562 376h32v35h-32z" fill="#81715b"/><path d="M578 376v35" stroke="#42353b" stroke-width="3"/>
+  <rect x="755" y="380" width="42" height="42" fill="#27212a" stroke="#17131b" stroke-width="4"/>
+  <path d="M760 386h32v30h-32z" fill="#6c4845"/><path d="M776 386v30" stroke="#b17a68" stroke-width="2"/>
+  <rect x="850" y="35" width="48" height="34" fill="#24212a" stroke="#17131b" stroke-width="4"/>
+  <path d="M855 40h38v24h-38z" fill="#a17b56"/><path d="M874 40v24" stroke="#44333a" stroke-width="3"/>
+ </g>
+ <!-- windows, pipes and wall labels -->
+ <g stroke="#17131d" stroke-width="4"><rect x="387" y="28" width="54" height="60" fill="#28323c"/><path d="M414 28v60M387 58h54" stroke="#7e6870" stroke-width="3"/><rect x="860" y="174" width="48" height="42" fill="#303844"/></g>
+ <g fill="#d4a36b"><rect x="393" y="34" width="42" height="48"/><rect x="866" y="180" width="36" height="30"/></g>
+ <path d="M938 22v430m-8-410h8m-8 44h8m-8 44h8m-8 44h8m-8 44h8m-8 44h8m-8 44h8m-8 44h8" stroke="#9a6b72" stroke-width="3"/>
+</g>
+
 </svg>
