@@ -33,7 +33,6 @@ var clue_found := false
 var mission_finished := false
 var dialogue_result := ""
 var world_time := 0.0
-var clock_label: Label
 var world_characters: Array[Sprite2D] = []
 var journal_panel: Panel
 var journal_text: Label
@@ -42,7 +41,7 @@ var journal_open := false
 var journal_entries: Array[String] = ["06:42 — Прибыл во двор после ночного конфликта.", "Дворник утверждает, что видел записку у третьего подъезда."]
 
 func _ready() -> void:
-scale = Vector2(0.5, 0.5)
+	scale = Vector2(0.5, 0.5)
 	y_sort_enabled = true
 	_build_world()
 	player = PlayerScene.instantiate()
@@ -410,9 +409,9 @@ func _start_game() -> void:
 func _journal_contents() -> String:
 	var result := ""
 	for entry in journal_entries:
-		result += "• " + entry + "\\n"
+		result += "• " + entry + "\n"
 	if clue_found:
-		result += "\\nЗАЦЕПКА: инициалы «В. К.»"
+		result += "\nЗАЦЕПКА: инициалы «В. К.»"
 	return result
 
 func _toggle_journal() -> void:
@@ -459,6 +458,8 @@ func _advance_dialogue() -> void:
 			objective_label.text = "ЗАДАНИЕ: ОСМОТРИ ПОДЪЕЗД №3"
 		"clue":
 			mission_stage = 2
+			journal_entries.append("06:51 — Рома связал инициалы с фамилией Климов.")
+			journal_text.text = _journal_contents()
 			objective_label.text = "ЗАДАНИЕ: ПОГОВОРИ С СОСЕДКОЙ"
 		"neighbor":
 			mission_stage = 3
