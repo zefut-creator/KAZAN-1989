@@ -380,7 +380,7 @@ func _show_intro() -> void:
 	intro_layer.color = Color("#090b10", 0.97)
 	intro_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	intro_layer.mouse_filter = Control.MOUSE_FILTER_STOP
-	get_tree().root.add_child.call_deferred(intro_layer)
+	add_child(intro_layer)
 	intro_layer.z_index = 100
 	var box := VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
