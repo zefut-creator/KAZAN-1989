@@ -58,10 +58,10 @@ func _update_near_target() -> void:
 		action_button.text = "ДАЛЕЕ"
 		return
 	var best := 99999.0
-	var janitor_dist := player.global_position.distance_to(JANITOR)
-	var neighbor_dist := player.global_position.distance_to(NEIGHBOR)
-	var clue_dist := player.global_position.distance_to(CLUE)
-	var car_dist := player.global_position.distance_to(CAR)
+	var janitor_dist := player.position.distance_to(JANITOR)
+	var neighbor_dist := player.position.distance_to(NEIGHBOR)
+	var clue_dist := player.position.distance_to(CLUE)
+	var car_dist := player.position.distance_to(CAR)
 	if janitor_dist < 62 and janitor_dist < best and mission_stage == 0:
 		best = janitor_dist
 		near_target = "janitor"
