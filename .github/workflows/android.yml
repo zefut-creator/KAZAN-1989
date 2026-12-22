@@ -59,13 +59,12 @@ jobs:
         run: |
           set +o pipefail
           yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses
-          yes | sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0"
           ls -la "$ANDROID_HOME/platforms"
           ls -la "$ANDROID_HOME/build-tools"
-          echo "Checking Android build tools:"
-          find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name 'apksigner*' -print
-          ls -la "$ANDROID_HOME/build-tools/35.0.0" || true
-          if [ ! -f "$ANDROID_HOME/build-tools/35.0.0/apksigner" ]; then echo "Build Tools 35 apksigner missing; Godot may use the installed 33.0.2 fallback."; fi
+          echo "Checking the Godot 4.4 default Android build tools (34.0.0):"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/apksigner"
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" --version
 
       - name: Create Android debug keystore
         run: |
